@@ -13,7 +13,7 @@ public class Bloom {
     public static int intensity = 2;
     public static int threshold = 3;
 
-    public static void render(ObjectAllocator pool) {
+    public static void render() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (!enabled || client.world == null) {
             return;
@@ -24,7 +24,7 @@ public class Bloom {
             DefaultFramebufferSet.MAIN_ONLY
         );
         if (effect != null) {
-            effect.render(client.getFramebuffer(), pool);
+            effect.render(client.getFramebuffer(), ObjectAllocator.TRIVIAL);
         }
     }
 }
