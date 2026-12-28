@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "me.armorhud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ScreenBackgroundMixin",
+    "CapeMixin",
+    "ButtonMixin",
+    "SliderMixin",
+    "NameTagMixin",
+    "SkyRenderingMixin",
+    "GameRendererMixin",
+    "MouseMixin",
+    "HeldItemRendererMixin",
+    "FogRendererMixin",
+    "InGameOverlayRendererMixin",
+    "WorldRendererMixin",
+    "PlayerShapeMixin",
+    "BloomMixin",
+    "SplashMixin",
+    "OpenAnimMixin",
+    "CameraAccessor",
+    "RenderPipelinesAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

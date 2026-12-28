@@ -1,0 +1,225 @@
+{
+ "targets": {
+  "a": {},
+  "b": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_extract",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    }
+   ],
+   "output": "a",
+   "uniforms": {
+    "ExtractConfig": [
+     {
+      "name": "Threshold",
+      "type": "float",
+      "value": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "a",
+     "bilinear": true
+    }
+   ],
+   "output": "b",
+   "uniforms": {
+    "BlurConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       1.3,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b",
+     "bilinear": true
+    }
+   ],
+   "output": "a",
+   "uniforms": {
+    "BlurConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       0.0,
+       1.3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "a",
+     "bilinear": true
+    }
+   ],
+   "output": "b",
+   "uniforms": {
+    "BlurConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       2.6,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b",
+     "bilinear": true
+    }
+   ],
+   "output": "a",
+   "uniforms": {
+    "BlurConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       0.0,
+       2.6
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "a",
+     "bilinear": true
+    }
+   ],
+   "output": "b",
+   "uniforms": {
+    "BlurConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       4.16,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b",
+     "bilinear": true
+    }
+   ],
+   "output": "a",
+   "uniforms": {
+    "BlurConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       0.0,
+       4.16
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_mix",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Bloom",
+     "target": "a",
+     "bilinear": true
+    }
+   ],
+   "output": "b",
+   "uniforms": {
+    "MixConfig": [
+     {
+      "name": "Intensity",
+      "type": "float",
+      "value": 0.65
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b",
+     "bilinear": true
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

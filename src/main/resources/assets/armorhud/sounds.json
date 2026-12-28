@@ -1,0 +1,152 @@
+{
+ "hit1": {
+  "sounds": [
+   "armorhud:hit1"
+  ]
+ },
+ "hit2": {
+  "sounds": [
+   "armorhud:hit2"
+  ]
+ },
+ "hit3": {
+  "sounds": [
+   "armorhud:hit3"
+  ]
+ },
+ "hit4": {
+  "sounds": [
+   "armorhud:hit4"
+  ]
+ },
+ "hit5": {
+  "sounds": [
+   "armorhud:hit5"
+  ]
+ },
+ "hit6": {
+  "sounds": [
+   "armorhud:hit6"
+  ]
+ },
+ "hit7": {
+  "sounds": [
+   "armorhud:hit7"
+  ]
+ },
+ "hit8": {
+  "sounds": [
+   "armorhud:hit8"
+  ]
+ },
+ "hit9": {
+  "sounds": [
+   "armorhud:hit9"
+  ]
+ },
+ "hit10": {
+  "sounds": [
+   "armorhud:hit10"
+  ]
+ },
+ "kill1": {
+  "sounds": [
+   "armorhud:kill1"
+  ]
+ },
+ "kill2": {
+  "sounds": [
+   "armorhud:kill2"
+  ]
+ },
+ "kill3": {
+  "sounds": [
+   "armorhud:kill3"
+  ]
+ },
+ "kill4": {
+  "sounds": [
+   "armorhud:kill4"
+  ]
+ },
+ "kill5": {
+  "sounds": [
+   "armorhud:kill5"
+  ]
+ },
+ "kill6": {
+  "sounds": [
+   "armorhud:kill6"
+  ]
+ },
+ "kill7": {
+  "sounds": [
+   "armorhud:kill7"
+  ]
+ },
+ "kill8": {
+  "sounds": [
+   "armorhud:kill8"
+  ]
+ },
+ "kill9": {
+  "sounds": [
+   "armorhud:kill9"
+  ]
+ },
+ "kill10": {
+  "sounds": [
+   "armorhud:kill10"
+  ]
+ },
+ "hit11": {
+  "sounds": [
+   "armorhud:hit11"
+  ]
+ },
+ "hit12": {
+  "sounds": [
+   "armorhud:hit12"
+  ]
+ },
+ "hit13": {
+  "sounds": [
+   "armorhud:hit13"
+  ]
+ },
+ "hit14": {
+  "sounds": [
+   "armorhud:hit14"
+  ]
+ },
+ "hit15": {
+  "sounds": [
+   "armorhud:hit15"
+  ]
+ },
+ "kill11": {
+  "sounds": [
+   "armorhud:kill11"
+  ]
+ },
+ "kill12": {
+  "sounds": [
+   "armorhud:kill12"
+  ]
+ },
+ "kill13": {
+  "sounds": [
+   "armorhud:kill13"
+  ]
+ },
+ "kill14": {
+  "sounds": [
+   "armorhud:kill14"
+  ]
+ },
+ "kill15": {
+  "sounds": [
+   "armorhud:kill15"
+  ]
+ }
+}
