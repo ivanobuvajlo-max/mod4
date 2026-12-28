@@ -1,0 +1,30 @@
+name: Export Source ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create ZIP of tracked files
+        run: |
+          git ls-files -z | xargs -0 zip -q source_export.zip
+          ls -la source_export.zip
+
+      - name: Push ZIP to orphan branch 'export'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp source_export.zip /tmp/source_export.zip
+          git checkout --orphan export
+          git rm -rf --quiet .
+          cp /tmp/source_export.zip source_export.zip
+          git add source_export.zip
+          git commit -m "Source snapshot for migration"
+          git push -f origin export
