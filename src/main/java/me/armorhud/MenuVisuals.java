@@ -183,6 +183,12 @@ final class MenuVisuals {
             d -> Models.skin = Math.floorMod(Models.skin + d, Models.SKIN_NAMES.length));
         m.add("Visuals", "Sword Pose", "Ready-made positions", Sword::poseName, Sword::pose);
         m.add("Visuals", "Sword Reset", "Back to defaults", () -> "RESET", d -> Sword.reset());
+        m.add("Visuals", "Color Preset", "LMB next, RMB previous. Applies to the whole set",
+            EquipmentColorizer::presetName, EquipmentColorizer::cycleQuickPreset);
+        m.choice("Visuals", "Color Preset", EquipmentColorizer.PRESET_NAMES);
+        m.add("Visuals", "Open Color Editor", "Live recolor for swords, tools, armor, elytra and totems",
+            () -> "OPEN", d -> net.minecraft.client.MinecraftClient.getInstance()
+                .setScreen(new EquipmentColorizerScreen(true)));
 
         for (int i = 0; i < ToolAnim.KINDS.length; i++) {
             int kind = i;
@@ -257,6 +263,12 @@ final class MenuVisuals {
             d -> Cosmetics.hatStyle = Math.floorMod(Cosmetics.hatStyle + d, Cosmetics.HAT_NAMES.length));
         m.add("Visuals", "Halo", "Visible in third person (F5)", () -> MenuScreen.onOff(Cosmetics.halo),
             d -> Cosmetics.halo = !Cosmetics.halo);
+        m.add("Visuals", "Armor Color Preset", "LMB next, RMB previous. Applies to the whole set",
+            EquipmentColorizer::presetName, EquipmentColorizer::cycleQuickPreset);
+        m.choice("Visuals", "Armor Color Preset", EquipmentColorizer.PRESET_NAMES);
+        m.add("Visuals", "Armor Color Editor", "Live recolor for swords, tools, armor, elytra and totems",
+            () -> "OPEN", d -> net.minecraft.client.MinecraftClient.getInstance()
+                .setScreen(new EquipmentColorizerScreen(true)));
         m.add("Visuals", "Halo Style", "LMB next, RMB previous", () -> Cosmetics.HALO_NAMES[Cosmetics.haloStyle],
             d -> Cosmetics.haloStyle = Math.floorMod(Cosmetics.haloStyle + d, Cosmetics.HALO_NAMES.length));
         m.add("Visuals", "Kill Effect", "LMB next, RMB previous", () -> Cosmetics.KILL_NAMES[Cosmetics.killEffect],

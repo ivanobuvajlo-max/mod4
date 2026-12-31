@@ -451,3 +451,7 @@ Weapon Glow Power|Сила свечения|Яркость контура и д�
 Weapon Sparkles|Искры на лезвии|Мерцающие звёздочки вокруг предмета в руке.|Twinkling stars around the blade.
 Ghost Chams|Призрачное оружие|Полупрозрачный предмет с ярким контуром.|Translucent weapon with a bright outline.
 Ghost Opacity|Плотность призрака|Насколько виден призрачный предмет.|Ghost opacity.
+Open Color Editor|Открыть редактор расцветок|Живая перекраска мечей, инструментов, брони, элитр и тотемов.|Live recolor for swords, tools, armor, elytra and totems.
+Armor Color Editor|Открыть редактор расцветок|Живая перекраска брони, элитр, тотемов и жемчуга.|Live recolor for armor, elytra, totems and pearls.
+Color Preset|Пресет расцветки|Готовый цвет для всего сета. ЛКМ — следующий, ПКМ — предыдущий.|Color preset for the whole set.
+Armor Color Preset|Пресет брони|Готовый цвет для брони и косметики. ЛКМ — следующий, ПКМ — предыдущий.|Armor and cosmetics color preset.

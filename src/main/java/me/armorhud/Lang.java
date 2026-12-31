@@ -123,7 +123,11 @@ public final class Lang {
         Map.entry("Мечи", "Swords"), Map.entry("Броня", "Armor"), Map.entry("Предметы", "Items"),
         Map.entry("Блоки", "Blocks"), Map.entry("Худ", "HUD"), Map.entry("Инвентари", "Inventories"),
         Map.entry("Тотем", "Totem"), Map.entry("Звуки", "Sounds"),
-        Map.entry("Выбрать", "Select"), Map.entry("ОТКРЫТЬ", "OPEN"), Map.entry("СБРОС", "RESET"));
+        Map.entry("Выбрать", "Select"), Map.entry("ОТКРЫТЬ", "OPEN"), Map.entry("СБРОС", "RESET"),
+        Map.entry("Ледяной неон", "Ice Neon"), Map.entry("Рубин", "Ruby"),
+        Map.entry("Золотой закат", "Golden Sunset"), Map.entry("Белый призрак", "White Ghost"),
+        Map.entry("Киберпанк", "Cyberpunk"), Map.entry("Радужный перелив", "Rainbow Flow"),
+        Map.entry("Неоновая бирюза", "Neon Turquoise"), Map.entry("Кровавая сталь", "Blood Steel"));
 
     public static boolean russian = true;
 

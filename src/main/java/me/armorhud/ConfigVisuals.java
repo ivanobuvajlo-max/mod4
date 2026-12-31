@@ -8,6 +8,7 @@ final class ConfigVisuals {
     }
 
     static void load(Properties p) {
+        EquipmentColorizer.load(p);
         ViewModel.load(p);
         WeaponGlow.items = Config.flag(p, "weapon.glow", WeaponGlow.items);
         WeaponGlow.ghost = Config.flag(p, "weapon.ghost", WeaponGlow.ghost);
@@ -123,6 +124,7 @@ final class ConfigVisuals {
     }
 
     static void save(Properties p) {
+        EquipmentColorizer.save(p);
         ViewModel.save(p);
         Config.put(p, "weapon.glow", WeaponGlow.items);
         Config.put(p, "weapon.ghost", WeaponGlow.ghost);
