@@ -10,13 +10,19 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 
 /**
- * Стеклянное окошко о цели под прицелом. Показывает то, что и так видно в игре:
- * ник, лицо, броню и предметы в руках. Здоровье — только у мобов.
+ * Стеклянное окошко о цели под прицелом (TargetHUD). Показывает то, что и так видно
+ * в игре: ник, лицо, броню и предметы в руках. Здоровье — только у мобов.
  */
 public class TargetCard {
-    public static boolean enabled = false;
+    public static boolean enabled = true;
     public static final int WIDTH = 132;
     public static final int HEIGHT = 46;
+
+    /** Место по умолчанию: правее прицела, но не под клавишами на узком экране. */
+    static int left(int screenWidth) {
+        int normal = screenWidth / 2 + 24;
+        return Features.keystrokes ? Math.min(normal, screenWidth - 70 - WIDTH) : normal;
+    }
 
     private static final long HOLD = 600;  // сколько держится после отвода прицела, мс
     private static final long ANIM = 160;  // появление и исчезновение, мс
@@ -26,13 +32,26 @@ public class TargetCard {
         EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND
     };
 
+    private static final Memo HP = new Memo();
     private static LivingEntity target;
     private static long appearedAt;
     private static long lastSeen;
+    private static LivingEntity critTarget;
+    private static long critAt;
+    private static final long SHAKE = 260;
+
+    static void crit(LivingEntity entity) {
+        if (enabled) {
+            critTarget = entity;
+            critAt = System.currentTimeMillis();
+        }
+    }
 
     public static void draw(DrawContext context, MinecraftClient client) {
         long now = System.currentTimeMillis();
-        if (client.targetedEntity instanceof LivingEntity living && !living.isInvisible()) {
+        LivingEntity seen = client.targetedEntity instanceof LivingEntity aimed ? aimed : TargetMarker.locked();
+        if (seen != null && !seen.isInvisible()) {
+            LivingEntity living = seen;
             if (living != target) {
                 appearedAt = now;
             }
@@ -50,12 +69,23 @@ public class TargetCard {
         float shown = Math.max(0f, Math.min(in, out));
         float scale = 0.85f + 0.15f * shown;
 
-        int x = context.getScaledWindowWidth() / 2 + 24;
+        int x = left(context.getScaledWindowWidth());
         int y = context.getScaledWindowHeight() / 2 + 20;
+        // Красная вспышка живёт столько же, сколько игровой hurtTime.
+        float ticks = client.getRenderTickCounter().getTickProgress(false);
+        float hurt = target.hurtTime > 0 && target.maxHurtTime > 0
+            ? Math.max(0f, Math.min(1f, (target.hurtTime - ticks) / target.maxHurtTime)) : 0f;
+        float shakeX = 0f, shakeY = 0f;
+        long since = now - critAt;
+        if (target == critTarget && since < SHAKE) {
+            float power = 3f * (1f - since / (float) SHAKE);
+            shakeX = power * (float) Math.sin(since * 0.085);
+            shakeY = power * 0.6f * (float) Math.cos(since * 0.11);
+        }
 
         // Окошко «вырастает» из своей середины.
         context.getMatrices().pushMatrix();
-        context.getMatrices().translate(x + WIDTH / 2f, y + HEIGHT / 2f);
+        context.getMatrices().translate(x + WIDTH / 2f + shakeX, y + HEIGHT / 2f + shakeY);
         context.getMatrices().scale(scale, scale);
         context.getMatrices().translate(-(x + WIDTH / 2f), -(y + HEIGHT / 2f));
 
@@ -65,14 +95,19 @@ public class TargetCard {
         if (target instanceof AbstractClientPlayerEntity player) {
             PlayerSkinDrawer.draw(context, player.getSkin(), x + 7, y + 6, 16);
             textX = x + 28;
+            if (hurt > 0f) {
+                context.fill(x + 7, y + 6, x + 23, y + 22, (int) (170 * hurt) << 24 | 0xFF2030);
+            }
+        } else if (hurt > 0f) {
+            context.fill(x + 3, y + 7, x + 5, y + 22, (int) (230 * hurt) << 24 | 0xFF2030); // у мобов нет головы
         }
 
         String name = target.getName().getString();
-        name = client.textRenderer.trimToWidth(name, x + WIDTH - 7 - textX);
-        context.drawTextWithShadow(client.textRenderer, name, textX, y + 6, 0xFFFFFFFF);
+        name = Txt.trim(Fonts.get(), name, x + WIDTH - 7 - textX);
+        Txt.draw(context, Fonts.of(context), name, textX, y + 6, 0xFFFFFFFF);
 
         if (target instanceof PlayerEntity) {
-            context.drawTextWithShadow(client.textRenderer, "Игрок", textX, y + 16, Theme.soft());
+            Txt.draw(context, Fonts.of(context), "Player", textX, y + 16, Theme.soft());
         } else {
             health(context, client, textX, y + 16, x + WIDTH - 8);
         }
@@ -106,12 +141,20 @@ public class TargetCard {
     private static void health(DrawContext context, MinecraftClient client, int x, int y, int right) {
         float health = target.getHealth();
         float part = Math.max(0f, Math.min(1f, health / target.getMaxHealth()));
-        String text = (int) Math.ceil(health) + " HP";
-        int barEnd = right - client.textRenderer.getWidth(text) - 5;
+        if (HP.stale((int) Math.ceil(health))) {
+            HP.text = (int) Math.ceil(health) + " HP";
+        }
+        String text = HP.text;
+        int barEnd = right - Txt.width(Fonts.get(), text) - 5;
         int color = part > 0.5f ? 0xFF55FF88 : part > 0.2f ? 0xFFFFCC33 : 0xFFFF4466;
 
         context.fill(x, y + 3, barEnd, y + 6, 0x60000000);
         context.fill(x, y + 3, x + (int) ((barEnd - x) * part), y + 6, color);
-        context.drawTextWithShadow(client.textRenderer, text, barEnd + 5, y, 0xFFFFFFFF);
+        Txt.draw(context, Fonts.of(context), text, barEnd + 5, y, 0xFFFFFFFF);
+    }
+
+    static void forgetTarget() {
+        target = null;
+        critTarget = null;
     }
 }

@@ -56,22 +56,38 @@ public class Session {
     }
 
     public static void draw(DrawContext context, MinecraftClient client) {
-        int x = 4;
+        int x = HudRenderer.sessionLeft(client, context.getScaledWindowHeight());
         int y = context.getScaledWindowHeight() / 2 + 20;
         long seconds = (System.currentTimeMillis() - start) / 1000;
 
         Ui.panel(context, x, y, WIDTH, HEIGHT, 8, Theme.rgb(), 0.15f);
-        context.drawTextWithShadow(client.textRenderer, "Сессия", x + 7, y + 5, Theme.accent());
+        Txt.draw(context, Fonts.of(context), "Сессия", x + 7, y + 5, Theme.accent());
         row(context, client, x, y + 17, "Время",
-            String.format("%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60));
-        row(context, client, x, y + 28, "Удары", "" + hits);
-        row(context, client, x, y + 39, "Смерти", "" + deaths);
-        row(context, client, x, y + 50, "Путь", (int) distance + " м");
+            clock(seconds));
+        row(context, client, x, y + 28, "Удары", number(HITS, hits, ""));
+        row(context, client, x, y + 39, "Смерти", number(DEATHS, deaths, ""));
+        row(context, client, x, y + 50, "Путь", number(PATH, (int) distance, " м"));
+    }
+
+    private static final Memo CLOCK = new Memo(), HITS = new Memo(), DEATHS = new Memo(), PATH = new Memo();
+
+    private static String clock(long seconds) {
+        if (CLOCK.stale(seconds)) {
+            CLOCK.text = String.format("%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60);
+        }
+        return CLOCK.text;
+    }
+
+    private static String number(Memo memo, int value, String suffix) {
+        if (memo.stale(value)) {
+            memo.text = value + suffix;
+        }
+        return memo.text;
     }
 
     private static void row(DrawContext context, MinecraftClient client, int x, int y, String name, String value) {
-        context.drawTextWithShadow(client.textRenderer, name, x + 7, y, 0xFFB8B2C2);
-        context.drawTextWithShadow(client.textRenderer, value,
-            x + WIDTH - 7 - client.textRenderer.getWidth(value), y, Theme.soft());
+        Txt.draw(context, Fonts.of(context), name, x + 7, y, 0xFFB8B2C2);
+        Txt.draw(context, Fonts.of(context), value,
+            x + WIDTH - 7 - Txt.width(Fonts.get(), value), y, Theme.soft());
     }
 }

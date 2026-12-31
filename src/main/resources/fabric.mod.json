@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "armorhud",
-  "version": "43.0.0",
-  "name": "Lumen V43",
+  "version": "${version}",
+  "name": "Lumen",
+  "description": "Client-side visual mod: LiquidGlass UI, custom skies and aurora, particles, TargetESP, PlayerGlow and built-in resource packs.",
   "environment": "client",
   "mixins": ["armorhud.mixins.json"],
   "entrypoints": { "client": ["me.armorhud.ArmorHud"] },

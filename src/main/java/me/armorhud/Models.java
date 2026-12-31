@@ -36,7 +36,33 @@ public class Models {
         return pvp > 0 ? PVP_COLORS[pvp] : -1;
     }
 
+    // Две записи: основная и вторая рука.
+    private static final ItemStack[] SEEN = new ItemStack[2], MADE = new ItemStack[2];
+    private static final int[] KEY = new int[2];
+    private static int slot;
+
+    /** Раньше каждый кадр копировал предмет и разбирал его имя; теперь только после изменения. */
     public static ItemStack apply(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return stack;
+        }
+        int key = pvp + 16 * (skin + 8 * (chosen[0] + 8 * (chosen[1] + 8 * (chosen[2] + 8 * chosen[3]))));
+        for (int i = 0; i < 2; i++) {
+            if (SEEN[i] != null && KEY[i] == key && ItemStack.areEqual(SEEN[i], stack)) {
+                return MADE[i];
+            }
+        }
+        ItemStack made = build(stack);
+        if (made != stack) {
+            SEEN[slot] = stack.copy();
+            MADE[slot] = made;
+            KEY[slot] = key;
+            slot ^= 1;
+        }
+        return made;
+    }
+
+    private static ItemStack build(ItemStack stack) {
         int kind;
         if (stack.isIn(ItemTags.SWORDS)) {
             kind = 0;
@@ -52,7 +78,7 @@ public class Models {
         if (kind == 0 && pvp > 0) {
             ItemStack sword = stack.copy();
             sword.set(DataComponentTypes.ITEM_MODEL,
-                Identifier.of("armorhud", String.format("pvp_%02d", pvp)));
+                Identifier.of("armorhud", (pvp < 10 ? "pvp_0" : "pvp_") + pvp));
             return sword;
         }
         if (chosen[kind] == 0) {

@@ -83,29 +83,37 @@ public class Wings {
 
     /** Перьевые крылья: закрашенные фигуры вместо линий. */
     private static void feathers() {
-        FeatherWings.build(style - 7, System.currentTimeMillis() % 1_000_000 / 1000.0, (a, b, c, d, rgb) -> {
-            int colour = Glow.flow(rgb, a[0] * 0.5);
-            GizmoDrawing.quad(point(a), point(b), point(c), point(d), DrawStyle.filled(colour));
+        for (FeatherWings.Quad quad : FeatherWings.mesh(style - 7, System.currentTimeMillis() % 1_000_000 / 1000.0)) {
+            double[] a = quad.a();
+            int colour = Glow.flow(quad.rgb(), a[0] * 0.5);
+            Vec3d pa = point(a), pb = point(quad.b()), pc = point(quad.c()), pd = point(quad.d());
+            GizmoDrawing.quad(pa, pb, pc, pd, DrawStyle.filled(CombatFocus.apply(colour)));
+            Glow.halo(pa, pb, pc, pd, colour, (colour >>> 24) / 255f);
             // Огоньки на кончиках крыльев.
             if (glow && a[0] > 0.85 && Math.floorMod((int) (a[0] * 97 + a[1] * 53), 7) == 0) {
-                Glow.add(point(a), 0.022, colour | 0xFF000000);
+                Glow.add(pa, 0.022, colour | 0xFF000000);
             }
-        });
+        }
     }
 
     private static Vec3d point(double[] p) {
-        return at(p[0], p[1]).add(back.multiply(p[2] * size / 100.0));
+        return at(p[0], p[1], p[2] * size / 100.0);
     }
 
     /** Переводит (u, v) в точку мира с учётом взмаха и размера. */
     private static Vec3d at(double u, double v) {
+        return at(u, v, 0);
+    }
+
+    /** То же со сдвигом назад. Один Vec3d на точку вместо пяти-семи. */
+    private static Vec3d at(double u, double v, double depth) {
         double scale = size / 100.0;
         double angle = sweep + amplitude * Math.sin(phase - u * 1.3);
         double lift = amplitude * 0.35 * u * Math.sin(phase - u * 1.3 - 1.2);
-        return root
-            .add(right.multiply(side * u * scale * Math.cos(angle)))
-            .add(back.multiply(u * scale * Math.sin(angle)))
-            .add(0, (v + lift) * scale, 0);
+        double out = side * u * scale * Math.cos(angle);
+        double behind = u * scale * Math.sin(angle) + depth;
+        return new Vec3d(root.x + right.x * out + back.x * behind, root.y + (v + lift) * scale,
+            root.z + right.z * out + back.z * behind);
     }
 
     private static void line(double u1, double v1, double u2, double v2, float alpha, float width) {
@@ -265,10 +273,14 @@ public class Wings {
     }
 
     private static void spark(ClientPlayerEntity player) {
+        if (CombatFocus.active()) {
+            return;
+        }
         side = Math.random() < 0.5 ? -1 : 1;
         double u = 0.4 + Math.random() * 0.8;
         Vec3d point = at(u, Math.random() * 0.8 - 0.3);
         net.minecraft.client.MinecraftClient.getInstance().world.addParticleClient(new DustParticleEffect(color(u), 0.6f),
             point.x, point.y, point.z, 0, 0, 0);
+        ParticleGlow.dust(point.x, point.y, point.z, color(u));
     }
 }

@@ -20,9 +20,19 @@ public class InventoryPanel {
         int height = 3 * 18 + 18;
         int left = (context.getScaledWindowWidth() - width) * x / 100;
         int top = (context.getScaledWindowHeight() - height) * y / 100;
+        if (x == 100 && y == 100) { // место по умолчанию
+            int screenWidth = context.getScaledWindowWidth(), screenHeight = context.getScaledWindowHeight();
+            if (screenWidth >= 600) { // справа снизу; над клавишами и карточкой цели, если клавиши включены
+                left = screenWidth - width - 4;
+                top = Features.keystrokes ? screenHeight / 2 - 56 : screenHeight - height - 4;
+            } else {          // узкий экран: снизу мешает хотбар, поэтому сверху по центру
+                left = (screenWidth - width) / 2;
+                top = 22;
+            }
+        }
 
         Ui.panel(context, left, top, width, height, 8, Theme.rgb(), 0.15f);
-        context.drawTextWithShadow(client.textRenderer, "Инвентарь", left + 6, top + 4, Theme.accent());
+        Txt.draw(context, Fonts.of(context), "Инвентарь", left + 6, top + 4, Theme.accent());
         for (int i = 0; i < 27; i++) {
             int sx = left + 4 + (i % 9) * 18;
             int sy = top + 14 + (i / 9) * 18;
@@ -30,7 +40,7 @@ public class InventoryPanel {
             ItemStack stack = client.player.getInventory().getStack(9 + i);
             if (!stack.isEmpty()) {
                 context.drawItem(stack, sx + 1, sy + 1);
-                context.drawStackOverlay(client.textRenderer, stack, sx + 1, sy + 1);
+                context.drawStackOverlay(Fonts.of(context), stack, sx + 1, sy + 1);
             }
         }
     }

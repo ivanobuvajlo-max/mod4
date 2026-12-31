@@ -1,0 +1,453 @@
+# English key|Русское название|Описание по-русски|English description
+Combat|Бой||
+Visuals|Визуал||
+Particles|Частицы||
+HUD|Интерфейс||
+Music|Музыка||
+Settings|Настройки||
+Combat Focus|Фокус в бою|Во время боя приглушает украшения до 15%, чтобы не мешали. Если эффекты «пропадают» в драке — это он.|
+Target ESP|Метка цели|Эффект вокруг видимой цели рядом с тобой. Через стены не показывает.|A marker around a visible target near you. Never through walls.
+TargetESP|Метка цели|Включает метку вокруг ближайшей видимой цели.|Turns on the marker around the nearest visible target.
+ESP Targets|Кого отмечать|«Все» — игроки и мобы. «Игроки» — только другие игроки.|Everyone: players and mobs. Players: other players only.
+ESP Style|Стиль метки|Семь видов: скобки, вращение, кольца, спираль, кристаллы, сканер, орбита.|
+ESP Color|Цвет метки|Акцент темы, свой цвет, переливы или палитра эффектов.|
+ESP Hue|Оттенок метки|Работает, только когда цвет метки «Свой».|Works only when the marker color is Custom.
+ESP Thickness|Толщина метки|Толщина линий метки.|Line thickness.
+ESP Corner Size|Размер метки|Размер метки вокруг цели.|Marker size.
+ESP Range|Дальность метки|На каком расстоянии метка находит цель.|How far the marker looks for a target.
+Player Glow|Свечение игроков|Светящийся контур игроков. Через стены не видно.|
+PlayerGlow|Свечение игроков|Кому включить контур: никому, себе, друзьям или всем.|
+Glow Friends|Список друзей|Открывает список друзей для свечения.|
+Glow Intensity|Яркость контура|Насколько сильно светится контур.|Outline strength.
+Glow Thickness|Толщина контура|Ширина светящегося контура.|Outline width.
+Glow Color|Цвет контура|Цвет свечения игроков.|
+Glow Hue|Оттенок контура|Для своего цвета.|For the custom color.
+Glow Saturation|Насыщенность|Насыщенность цвета контура.|Outline saturation.
+Glow Brightness|Светлота|Светлота цвета контура.|Outline brightness.
+Target HUD|Панель цели|Карточка с именем, здоровьем и бронёй цели.|
+TargetHUD|Панель цели|Имя, броня и предметы того, на кого смотришь.|
+Hit Effects|Эффекты ударов|Крестик и звуки при ударе и убийстве.|
+Hitmarker|Крестик попадания|Вспышка крестика у прицела при ударе.|
+Hit Sound|Звук удара|Нажми, чтобы послушать.|
+Kill Sound|Звук убийства|Нажми, чтобы послушать.|
+Sound Volume|Громкость звуков|Громкость звуков удара и убийства.|Hit and kill sound volume.
+Sound Pitch|Тон звуков|Выше или ниже звучание.|Sound pitch.
+Hit Particles|Частицы удара|Что вылетает при ударе.|
+HitParticles|Частицы удара|Цветные искры при атаке.|
+Particle Style|Форма частиц|ЛКМ — следующая, ПКМ — предыдущая.|
+Particle Color|Цвет частиц|Цвет искр.|
+Spark Count|Количество искр|Больше искр — красивее, но чуть тяжелее.|More sparks look richer but cost a bit more.
+Particle Bloom|Свечение частиц|Ореол вокруг критов, зелий, порталов и взрывов. Отключается в лёгком режиме.|
+Particle Bloom Intensity|Яркость ореола|Сила свечения частиц.|Particle glow strength.
+Particle Bloom Radius|Размер ореола|Ширина свечения частиц.|Particle glow radius.
+Jump Circles|Круги прыжка|Волны на земле при прыжке и приземлении.|
+JumpCircles|Круги прыжка|Волна при прыжке и приземлении.|
+Jump Style|Стиль круга|ЛКМ — следующий, ПКМ — предыдущий.|
+Jump Radius|Радиус круга|Размер волны в десятых долях блока.|Wave size.
+Jump Hue|Оттенок круга|Свой цвет круга.|Circle hue.
+Jump Theme Color|Цвет темы|Красить круг в цвет темы.|
+Jump Duration|Длительность|Сколько живёт круг.|How long the circle lasts.
+Jump Effect|Эффект прыжка|Дополнительные частицы при прыжке.|
+Light Dust|Светлая пыль|Светящиеся пылинки вокруг тебя.|
+LightDust|Светлая пыль|Светящиеся частицы вокруг тебя.|
+Dust Style|Вид пыли|ЛКМ — следующий, ПКМ — предыдущий.|
+Dust Amount|Количество пыли|Меньше — выше FPS.|Lower means more FPS.
+Fog Dust|Туманная пыль|Парящие пылинки в воздухе.|
+Dust Type|Тип пылинок|Из чего состоит туманная пыль.|
+Dust Per Tick|Пылинок за тик|Как часто появляются пылинки.|Spawn rate.
+Dust Radius|Радиус пыли|Как далеко появляются пылинки.|Spawn radius.
+Projectile Trails|Следы снарядов|Линии за стрелами и жемчугом.|
+Arrow Line|Линия стрелы|Путь твоих стрел, гаснет за 10 секунд.|
+Arrow Trails|Шлейф стрел|Светящийся шлейф за стрелами.|
+Pearl Trails|Шлейф жемчуга|Светящийся шлейф за жемчугом Края.|
+Projectile Width|Ширина шлейфа|Толщина шлейфа снарядов.|Trail width.
+Reflections|Отражения|Отражения на поверхностях. Клавиша V. Заметно снижает FPS.|Surface reflections. Key V. Costs noticeable FPS.
+Reflection Power|Сила отражений|Насколько яркие отражения.|Reflection strength.
+Reflection Waves|Рябь|Волны на отражениях.|Ripples.
+Glow and Bloom|Свечение|Ореолы эффектов мода.|
+Effect Bloom|Ореол эффектов|Свечение вокруг всех эффектов Lumen. Отключается в лёгком режиме.|
+Effect Bloom Power|Сила ореола|Яркость ореола эффектов.|Halo strength.
+Night Boost|Ярче ночью|Ночью свечение сильнее.|
+Soft Glow|Мягкое свечение|Светящиеся частицы и кольца.|
+Glow Power|Яркость свечения|Общая яркость свечения.|Overall glow brightness.
+Glow Flow|Переливы|Цвет частиц, колец и крыльев плавно меняется.|
+Bloom|Блум экрана|Свечение ярких мест. Самая тяжёлая настройка для FPS.|Glow of bright areas. The heaviest setting for FPS.
+Bloom Radius|Радиус блума|Ширина свечения. Больше — тяжелее.|Bloom width.
+Bloom Power|Сила блума|Яркость свечения.|Bloom strength.
+Bloom Threshold|Порог блума|Насколько яркое должно быть место, чтобы светиться.|How bright an area must be to glow.
+Motion Blur|Размытие в движении|Смазывает картинку при поворотах. Немного снижает FPS.|
+Motion Strength|Сила размытия|Насколько сильно размывать.|Blur strength.
+Wings|Крылья|Видны от третьего лица (F5).|
+Wing Color|Цвет крыльев|Градиент крыльев.|
+Wing Animation|Анимация крыльев|Как машут крылья.|
+Wing Size|Размер крыльев|Насколько большие крылья.|Wing size.
+Wing Glow|Свечение крыльев|Мягкий ореол вокруг крыльев.|
+Wing Sparks|Искры крыльев|Искры, падающие с перьев.|
+Companions and Decor|Питомцы и декор|Спутник и украшения вокруг персонажа.|
+Companion|Питомец|Летает за тобой.|
+Companion Size|Размер питомца|Размер спутника.|Companion size.
+Companion Trail|Шлейф питомца|Лента за питомцем.|
+Companion Trail Length|Длина шлейфа|Длина ленты питомца.|Trail length.
+Companion Trail Width|Ширина шлейфа|Ширина ленты питомца.|Trail width.
+Companion Inertia|Инерция питомца|Насколько плавно он догоняет тебя.|How smoothly it follows.
+Companion Material|Материал питомца|Металл или стекло.|
+Rim Light|Контурный свет|Подсветка краёв питомца.|
+Rim Power|Сила контура|Яркость подсветки краёв.|Rim strength.
+Companion In First Person|Питомец от 1-го лица|Виден и без F5.|
+Astrolabe|Астролябия|Вращающиеся кольца за спиной (F5).|
+Star Crown|Звёздная корона|Созвездие над головой (F5).|
+Decor Theme Colors|Декор в цвет темы|Красит украшения в цвет темы.|
+Cosmetics|Косметика|Плащ, скин, шляпа, нимб. Видишь только ты.|
+Cape|Плащ|Видишь только ты.|
+Skin|Скин|Видишь только ты.|
+Body Shape|Форма тела|Растягивает твоего персонажа (F5).|
+Hat|Шляпа|Видна от третьего лица.|
+Hat Style|Вид шляпы|ЛКМ — следующая, ПКМ — предыдущая.|
+Halo|Нимб|Виден от третьего лица.|
+Halo Style|Вид нимба|ЛКМ — следующий, ПКМ — предыдущий.|
+Sword and Tools|Мечи и инструменты|Модели оружия и их положение в руке.|
+Sword|Свои модели|Заменяет модели оружия.|
+Sword Left-Right|Влево-вправо|Сдвиг оружия в руке.|Weapon offset.
+Sword Up-Down|Вверх-вниз|Сдвиг оружия по высоте.|Weapon height.
+Sword Near-Far|Ближе-дальше|Расстояние оружия от камеры.|Weapon distance.
+Sword Size|Размер меча|Размер оружия в руке.|Weapon size.
+Sword Pitch|Наклон|Наклон оружия вперёд-назад.|Pitch.
+Sword Yaw|Поворот|Поворот оружия в стороны.|Yaw.
+Sword Roll|Крен|Вращение оружия вокруг оси.|Roll.
+Weapon Skin|Скин оружия|Не нужен для PvP-мечей.|
+Sword Pose|Поза меча|Готовые положения.|
+Sword Reset|Сброс меча|Вернуть положение по умолчанию.|
+Swing Animations|Анимации удара|Как выглядит взмах.|
+Swing Strength|Сила взмаха|Размах анимации.|Swing amplitude.
+Swing Speed|Скорость взмаха|Быстрота анимации.|Swing speed.
+Swing Curve|Плавность|Кривая движения.|Motion curve.
+Swing Lunge|Выпад|Движение вперёд при ударе.|Forward push.
+Swing Twist|Скручивание|Поворот клинка при ударе.|Blade twist.
+Sword Effects|Эффекты меча|Следы и свечение в руке.|
+SwordTrail|След меча|Дуга во время взмаха.|
+Trail Style|Стиль следа|ЛКМ — следующий, ПКМ — предыдущий.|
+SlashTrail|Дуга удара|Светящаяся дуга при попадании.|
+Player Trail|Шлейф игрока|Лента за персонажем.|
+Trail|Шлейф|Виден от третьего лица.|
+Trail Color|Цвет шлейфа|ЛКМ — следующий, ПКМ — предыдущий.|
+Trail Hue 1|Первый оттенок|Первый цвет градиента.|First hue.
+Trail Hue 2|Второй оттенок|Второй цвет градиента.|Second hue.
+Trail Length|Длина шлейфа|Сколько тянется шлейф.|Trail length.
+Trail Width|Ширина шлейфа|Толщина шлейфа.|Trail width.
+Trail Animation|Анимация шлейфа|Как движется шлейф.|
+Sky|Небо|12 процедурных небес, туманности, сияние и перелив цветов. Со сторонними шейдерами (Iris, Complementary, BSL) выключите в них облака и небо, иначе небо мода не видно.|12 procedural skies, nebulae, aurora and color flow. With shaders (Iris, Complementary, BSL) turn off shader clouds and sky, or the mod sky will not show.
+Sky Preset|Пресет неба|12 процедурных небес: галактика, туманность, чёрная дыра, обсидиан, аметист, затмение, сияние, закат, неон, лёд, день и свой градиент. ЛКМ — следующее, ПКМ — предыдущее.|12 procedural skies: galaxy, nebula, black hole, obsidian, amethyst, eclipse, aurora, sunset, neon, ice, day and custom gradient. LMB next, RMB previous.
+Sky Color Flow|Плавный перелив цветов|Небо и туман плавно переливаются между двумя наборами цветов выбранного пресета.|Sky and fog smoothly flow between two color sets of the selected preset.
+Sky Flow Speed|Скорость перелива|Как быстро переливаются цвета неба и тумана.|How fast sky and fog colors flow.
+Sky Saturation|Глубина / Насыщенность цвета|0 — пастель, 100 — глубокая и насыщенная палитра.|0 is pastel, 100 is deep and saturated.
+Sky Brightness|Яркость|Яркость неба и синхронизированного с ним тумана.|Brightness of the sky and synced fog.
+Sky Top Color|Цвет верха|Оттенок зенита для пресета «Свой градиент».|Zenith hue for the Custom Gradient preset.
+Sky Middle Color|Цвет середины|Оттенок середины неба для пресета «Свой градиент».|Middle sky hue for the Custom Gradient preset.
+Sky Horizon Color|Цвет горизонта|Оттенок горизонта для пресета «Свой градиент».|Horizon hue for the Custom Gradient preset.
+Sky Shimmer|Живое небо|Небо и цвета плавно дышат.|Sky and colors breathe softly.
+Sky Fog Sync|Синхронизировать туман с небом|Туман берёт цвет и яркость неба или цвет темы.|Fog takes the sky color and brightness or the theme color.
+Sky Rotation|Вращение неба|Скорость вращения звёздного купола.|Star dome rotation speed.
+Sky Horizon|Высота горизонта|Поднимает или опускает линию градиента неба.|Raises or lowers the sky gradient horizon.
+Stars|Звёзды|Видимость звёзд в космических пресетах.|Star visibility in cosmic presets.
+Hide Sky Reflection|Убрать отражение неба на воде|Не отражать небо в воде и на полу.|Do not reflect the sky on water or floors.
+DeepSky|Глубокий космос|Слои туманности и звёзд для обычного неба.|Nebula and star layers for the vanilla sky.
+DeepSky Palette|Палитра космоса|ЛКМ — следующая, ПКМ — предыдущая.|
+DeepSky Power|Сила космоса|Яркость туманности.|Nebula strength.
+Aurora|Северное сияние|Волны света в небе.|
+Aurora Night Only|Сияние только ночью|Днём сияние не показывается.|
+Fog|Туман|Цветной туман.|
+Fog Start|Начало тумана|С какого расстояния начинается.|Where fog starts.
+Fog End|Конец тумана|Где туман самый плотный.|Where fog ends.
+Fog Density|Плотность тумана|Густота.|Density.
+Fog Hue|Оттенок тумана|Цвет тумана.|Fog hue.
+Fog Saturation|Насыщенность тумана|Яркость цвета.|Fog saturation.
+Fog Brightness|Светлота тумана|Светлый или тёмный.|Fog brightness.
+World Effects|Эффекты мира|Убийства, погода, кольца и кубы.|
+Kill Effect|Эффект убийства|Что происходит после убийства.|
+Weather|Погода|Частицы вокруг тебя. Отключается при бусте «Максимум».|
+Ground Ring|Кольцо под ногами|Вращающиеся кольца.|
+Ambient Cubes|Парящие кубы|Летают вокруг.|
+Rainbow Circle|Радужный круг|Меняет цвета.|
+Landing Ring|Кольцо приземления|После падения.|
+Camera|Камера|Свободный обзор, размытие, растяг.|
+FreeLook|Свободный обзор|Держи левый Alt. Выключен на Hypixel, проверь правила сервера.|
+FreeLook Toggle|Обзор по нажатию|Нажал — включил, без удержания.|
+NoHurtTilt|Без тряски|Камера не дёргается при уроне.|
+Stretch Preset|Растяг экрана|Готовые пресеты, как на 4:3.|
+Stretch Width|Растяг по ширине|Растяжение картинки по ширине.|Horizontal stretch.
+Stretch Height|Растяг по высоте|Растяжение по высоте.|Vertical stretch.
+View Tweaks|Обзор|Яркость и низкие щит с огнём.|
+FullBright|Полная яркость|Всё видно в темноте.|
+LowFire|Низкий огонь|Огонь не закрывает обзор.|
+LowShield|Низкий щит|Щит не закрывает обзор.|
+Info Lines|Информация|Строки с FPS, пингом, координатами.|
+Health|Здоровье|HP цифрами.|
+Game Version|Версия игры|Маленькая надпись.|
+FPS|FPS|Кадры в секунду.|
+Ping|Пинг|Задержка до сервера.|
+Memory|Память|Сколько памяти занимает игра.|
+Clock|Часы|Настоящее время.|
+Game Time|Игровое время|День и час в мире.|
+Coords|Координаты|Твои X, Y, Z.|
+Biome|Биом|Где ты находишься.|
+Nether Coords|Координаты Незера|Пересчёт 1 к 8.|
+Direction|Направление|Куда смотришь.|
+Death Point|Место смерти|Где ты умер.|
+Session Time|Время сессии|Сколько играешь.|
+Counters|Счётчики|Стрелы, тотемы, еда.|
+Keystrokes|Клавиши на экране|WASD, мышь и CPS.|
+Panels|Панели|Броня, эффекты, карточки.|
+Glass Bars|Стеклянные полоски|Здоровье, броня, голод, опыт.|
+Armor|Броня|Прочность брони в углу.|
+Durability Warning|Прочность|Предупреждает на 10%.|
+Effects Panel|Эффекты зелий|Таймеры эффектов.|
+Top Plate|Верхняя плашка|Ник, FPS, время.|
+Session Card|Карточка сессии|Время, удары, расстояние.|
+Saturation|Насыщение|Сытость и еда в руке.|
+Pickup Log|Что подобрал|Список поднятых предметов.|
+Cooldowns|Перезарядки|Жемчуг, щит, хорус и другое.|
+Compass|Компас|Полоска сверху.|
+Low Health|Мало здоровья|Красные края экрана.|
+Layout|Расположение|Двигай элементы мышью.|
+HUD Layout|Редактор HUD|Перетаскивай элементы.|
+HUD Scale|Размер HUD|Масштаб элементов.|HUD scale.
+Text Color|Цвет текста|ЛКМ — следующий, ПКМ — предыдущий.|
+Info Background|Фон строк|Подложка под информацией.|
+Crosshair|Прицел|Свой прицел вместо обычного.|
+Attack Indicator|Индикатор атаки|Полоска перезарядки удара.|
+Crosshair Preset|Пресет прицела|Готовые прицелы.|
+Crosshair Shape|Форма прицела|ЛКМ — следующая, ПКМ — предыдущая.|
+Crosshair Color|Цвет прицела|ЛКМ — следующий, ПКМ — предыдущий.|
+Crosshair Size|Размер прицела|Длина линий.|Line length.
+Crosshair Gap|Зазор прицела|Расстояние от центра.|Center gap.
+Crosshair Thickness|Толщина прицела|Толщина линий.|Line thickness.
+Red On Target|Красный на цели|Когда можно ударить.|
+Hotbar|Хотбар|Оформление панели предметов.|
+Hotbar Art|Рисунок хотбара|ЛКМ — следующий, ПКМ — предыдущий.|
+Hotbar Color|Цвет хотбара|ЛКМ — следующий, ПКМ — предыдущий.|
+Inventory Panel|Панель инвентаря|Три ряда инвентаря на экране.|
+Inventory X|Инвентарь по X|Положение по горизонтали.|Horizontal position.
+Inventory Y|Инвентарь по Y|Положение по вертикали.|Vertical position.
+Scoreboard and Chat|Таблица и чат|Счёт, боссбар, чат, ники.|
+Scoreboard|Таблица счёта|Показывать таблицу.|
+Scoreboard X|Таблица по X|Сдвиг по горизонтали.|Horizontal offset.
+Scoreboard Y|Таблица по Y|Сдвиг по вертикали.|Vertical offset.
+Scoreboard Size|Размер таблицы|Масштаб таблицы.|Scoreboard scale.
+Bossbar|Боссбар|Показывать полоску босса.|
+Bossbar Y|Боссбар по Y|Высота боссбара.|Bossbar height.
+Bossbar Size|Размер боссбара|Масштаб.|Bossbar scale.
+Chat X|Чат по X|Сдвиг чата.|Chat offset.
+Chat Y|Чат по Y|Высота чата.|Chat height.
+Chat Text Opacity|Прозрачность текста|Видимость текста чата.|Chat text opacity.
+Chat Background Opacity|Фон чата|Прозрачность фона чата.|Chat background opacity.
+Nametag Health|HP над игроками|Здоровье возле ника.|
+Player|Плеер|Твои треки из папки lumen_music.|
+Music Player|Музыкальный плеер|Свои треки и поиск.|
+Music Volume|Громкость музыки|Громкость плеера.|Player volume.
+Shuffle|Вперемешку|Случайный порядок.|
+Repeat|Повтор|Повторять трек.|
+Mini Player|Мини-плеер|Карточка «сейчас играет».|
+Mini HUD|Мини-карточка|Что сейчас играет.|
+Mini HUD Scale|Размер карточки|Масштаб мини-плеера.|Card scale.
+Mini Position X|Карточка по X|Положение по горизонтали.|Horizontal position.
+Mini Position Y|Карточка по Y|Положение по вертикали.|Vertical position.
+Mini Player Window|Окно плеера|Клавиша O, пауза на I.|
+Interface|Интерфейс|Язык, тема и вид меню.|
+Language|Язык|Русский или английский.|Russian or English.
+Theme|Тема|Цветовая тема меню.|
+Effect Palette|Палитра эффектов|Цвета искр, кругов, шлейфов и метки.|
+LiquidGlass|Жидкое стекло|Преломление в меню. Отключается в лёгком режиме.|
+Smooth Font|Плавный шрифт|Шрифт меню и HUD.|
+Menu Blur|Размытие меню|Матовый фон.|
+Custom Main Menu|Своё главное меню|На стартовом экране.|
+Notifications|Уведомления|Всплывают при переключении.|
+UI Sounds|Звуки меню|Щелчки и открытие меню.|
+UI Sound Volume|Громкость меню|Громкость звуков меню.|Menu sound volume.
+Performance|Производительность|Всё, что влияет на FPS.|
+FPS Boost|Буст FPS|Снижает настройки графики. «Сильный» и «Максимум» также отключают часть эффектов мода!|Lowers video settings. Strong and Max also turn off some mod effects!
+Smart FPS|Умный FPS|Сам меняет дальность прорисовки.|
+Target FPS|Цель FPS|К какому FPS стремиться.|FPS to aim for.
+Lite Effects|Лёгкие эффекты|«Авто» включается ниже 35 FPS и отключает ореолы и стекло.|Auto turns on below 35 FPS and disables halos and glass.
+Controls|Управление|Бег и зум.|
+AutoSprint|Автобег|Бег без удержания клавиши.|
+Smooth Zoom|Плавный зум|Колесо меняет приближение.|
+Zoom Power|Сила зума|Насколько приближать.|Zoom level.
+Resource Packs|Ресурспаки|Встроенные паки.|
+Profiles|Профили|Сохранение и перенос настроек.|
+Presets|Пресеты|Готовые наборы настроек.|
+Profile 1|Профиль 1|ЛКМ — загрузить, ПКМ — сохранить.|
+Profile 2|Профиль 2|ЛКМ — загрузить, ПКМ — сохранить.|
+Profile 3|Профиль 3|ЛКМ — загрузить, ПКМ — сохранить.|
+Export Settings|Экспорт настроек|Копирует в буфер обмена.|
+Import Settings|Импорт настроек|Читает из буфера обмена.|
+ON|ВКЛ||
+OFF|ВЫКЛ||
+Off|Выкл||
+Self|Себя||
+Friends|Друзья||
+All|Все||
+Everyone|Все||
+Players|Игроки||
+Accent|Акцент||
+Custom|Свой||
+Gradient|Градиент||
+Palette|Палитра||
+Brackets|Скобки||
+Spin|Вращение||
+Rings|Кольца||
+Spiral|Спираль||
+Crystals|Кристаллы||
+Scanner|Сканер||
+Orbit|Орбита||
+Mixed|Всё вместе||
+Sparks|Искры||
+Hearts|Сердечки||
+Shards|Осколки||
+Dust|Пыль||
+Double Ring|Двойное кольцо||
+Neon Pulse|Неоновый импульс||
+Star Contour|Звёздный контур||
+OPEN|ОТКРЫТЬ||
+EDIT|ИЗМЕНИТЬ||
+RESET|СБРОС||
+Swords Pack|Пак мечей|Выбор встроенного ресурспака для мечей.|Built-in resource pack choice.
+Armor Pack|Пак брони|Выбор встроенного ресурспака для брони.|Built-in resource pack choice.
+Items Pack|Пак предметов|Выбор встроенного ресурспака для предметов.|Built-in resource pack choice.
+Blocks Pack|Пак блоков|Выбор встроенного ресурспака для блоков.|Built-in resource pack choice.
+HUD Pack|Пак интерфейса|Выбор встроенного ресурспака для интерфейса.|Built-in resource pack choice.
+Particles Pack|Пак частиц|Выбор встроенного ресурспака для частиц.|Built-in resource pack choice.
+Inventories Pack|Пак инвентарей|Выбор встроенного ресурспака для инвентарей.|Built-in resource pack choice.
+Totem Pack|Пак тотема|Выбор встроенного ресурспака для тотема.|Built-in resource pack choice.
+Sounds Pack|Пак звуков|Выбор встроенного ресурспака для звуков.|Built-in resource pack choice.
+Hit Bubble|Пузырь удара|Пузырь на цели при ударе.|Bubble on the target when you hit.
+Bubble Size|Размер пузыря|Насколько большой пузырь.|Bubble size.
+@Combat Focus||эффекты вокруг во время боя|effects around you in a fight
+@Target ESP||в мире, вокруг цели рядом|in the world, around a nearby target
+@Player Glow||контур на игроках; себя — по F5|outline on players; yourself with F5
+@Target HUD||карточка на экране|a card on screen
+@Hit Effects||у прицела и на слух|at the crosshair and by ear
+@Reflections||на поверхностях в мире|on surfaces in the world
+@Glow and Bloom||на эффектах и ярких местах|on effects and bright areas
+@Wings||на спине, вид F5|on your back in F5 view
+@Companions and Decor||возле персонажа, вид F5|next to your character in F5
+@Cosmetics||на персонаже, вид F5|on your character in F5
+@Sword and Tools||в руке от первого лица|in hand, first person
+@Swing Animations||в руке во время удара|in hand while swinging
+@Sword Effects||у меча во время взмаха|around the sword while swinging
+@Player Trail||за персонажем, вид F5|behind you in F5
+@Sky||в небе обычного мира|in the Overworld sky
+@Fog||вдали в мире|far away in the world
+@World Effects||в мире вокруг тебя|in the world around you
+@Camera||при движении камеры|when the camera moves
+@View Tweaks||на экране в игре|on screen in game
+@Hit Particles||на цели при ударе|on the target when you hit
+@Particle Bloom||на частицах игры|on game particles
+@Dynamic Light||в мире вокруг тебя|in the world around you
+@Jump Circles||на земле после прыжка|on the ground after a jump
+@Light Dust||в воздухе вокруг тебя|in the air around you
+@Fog Dust||в воздухе вокруг тебя|in the air around you
+@Projectile Trails||за стрелами и жемчугом|behind arrows and pearls
+@Info Lines||строки на экране|text lines on screen
+@Panels||панели на экране|panels on screen
+@Layout||весь HUD|the whole HUD
+@Crosshair||в центре экрана|screen center
+@Hotbar||панель предметов внизу|the hotbar at the bottom
+@Inventory Panel||на экране в игре|on screen in game
+@Scoreboard and Chat||таблица, чат, боссбар|scoreboard, chat, bossbar
+@Player||в плеере, на слух|in the player, by ear
+@Mini Player||карточка на экране|a card on screen
+@Interface||в этом меню и на HUD|in this menu and the HUD
+@Performance||по счётчику FPS|in the FPS counter
+Menu Style|Стиль меню|Четыре вида окна: тёмное стекло, жидкое стекло, матовый, ледяной.|Four window looks.
+Dark Glass|Тёмное стекло||
+Matte Dark|Матовый||
+Frosted Ice|Морозный лёд||
+Liquid Glass|Жидкое стекло||
+Swing Sway|Инерция руки|Предмет чуть отстаёт при повороте камеры и прыжке.|Item lags behind turns and jumps.
+Swing Sway Power|Сила инерции|Насколько сильно отстаёт предмет.|Sway strength.
+Entity Boost|Умный буст мобов|Не рисует дальних мобов и лишних в толпе. Помогает на фермах и спавнах.|Skips distant and crowded entities.
+Entity Shadows Off|Отключить тени мобов|Убирает тени, пока буст включён. Потом возвращает как было.|No entity shadows while boost is on.
+Entity Distance|Дальность сущностей|Дальше этого мобы, игроки и предметы не рисуются.|Entities farther than this are not drawn.
+Entity Limit|Лимит мобов рядом|Самые дальние сверх лимита не рисуются. Игроков лимит не прячет.|Farthest extras are skipped. Players are never skipped by the limit.
+Block Entity Boost|Оптимизация сундуков и табличек|Не рисует сундуки, таблички, рамки, кровати и маяки вдали и за спиной|Skips far and behind-camera chests, signs, frames, beds and beacons
+Sign and Chest Distance|Дальность табличек/сундуков|Дальше этого расстояния они не видны|Hidden beyond this distance
+No Enchant Glint|Убрать блики зачарований|Броня и предметы без переливания|Items and armor without shimmer
+No Weather and Portal FX|Убрать частицы погоды и порталов|Нет дождя, снега, частиц порталов и взрывов|No rain, snow, portal and blast particles
+Simple Fire and Water|Упрощённый огонь и вода|Пламя опущено вниз на 70%, воды поверх экрана нет|Fire is 70% lower, no water overlay
+Ultra FPS|Ultra FPS (Для слабых ПК)|Без размытия и свечения, все ускорители мира. Выключите — настройки вернутся|No blur or glow, all world boosts. Turn off to restore
+Boost Stats|Статистика ускорителей|Сколько ускорителей включено и сколько объектов не рисуется за кадр.|Active boosters and objects skipped per frame.
+Fast Light|Оптимизация освещения и теней|Выключает мягкое освещение блоков и тени мобов. Потом возвращает.|No smooth block light or entity shadows. Restored when off.
+Fast Particles|Упрощённые частицы игры|Частицы не сталкиваются с блоками и живут не дольше секунды.|No particle collisions, one second lifetime at most.
+Memory Cleaner|Очистка памяти|При смене мира и выходе сбрасывает кэши мода.|Clears mod caches when you change or leave a world.
+Hit Stars|Звёздочки при ударе|Светящиеся звёзды разлетаются от цели, при крите их больше.|Glowing stars on hit, more on crits.
+Jump Fade Speed|Скорость затухания|Чем больше, тем раньше круг гаснет.|Higher values fade the circle sooner.
+Double Neon|Двойной неон||
+Single|Одинарный||
+Wave|Волна||
+Reset HUD|Сбросить позиции HUD|Все блоки вернутся на места по умолчанию.|Move every block back.
+Watermark|Водяной знак|Плашка: Lumen, FPS, пинг и сервер.|Lumen, FPS, ping and server.
+Profile Manager|Менеджер профилей|Свои сборки под своими именами.|Named setups.
+PvP / Дуэли|PvP / Дуэли||
+Эстетик|Эстетик||
+Time Changer|Время суток|Рассвет, день, закат или ночь только на вашем экране.|Dawn, day, sunset or night on your screen only.
+Compact Watermark|Компактный водяной знак|Плашка без адреса сервера.|Watermark without the server address.
+Block Outline|Рамка блока|Цвет рамки выделенного блока.|Color of the selected block frame.
+Block Outline Width|Толщина рамки|Толщина рамки выделенного блока.|Thickness of the selected block frame.
+HitColor|Цвет урона|Своя вспышка вместо красной, с плавным затуханием.|Damage flash color.
+HitColor Tint|Цвет вспышки|Готовый цвет, цвет темы или свой.|Flash color.
+HitColor Hue|Свой оттенок|Работает при цвете «Своя».|Custom hue.
+HitColor Opacity|Плотность вспышки|Насколько сильно перекрашивается модель.|Flash strength.
+Smooth Chat|Плавный чат|Новые сообщения выезжают, прокрутка мягкая.|Sliding chat messages.
+Smooth Tab|Плавный Tab|Список игроков открывается и закрывается плавно.|Animated player list.
+Smooth Chat and Tab|Плавные чат и Tab|Анимации чата и списка игроков.|Chat and tab animations.
+Damage Numbers|Цифры урона|Сколько здоровья потеряла цель после удара.|Floating damage numbers.
+Totem|Тотем|Анимация тотема бессмертия.|Totem pop animation.
+Totem Scale|Размер тотема|100% — как в обычной игре.|Totem size.
+Totem Speed|Скорость тотема|Чем больше, тем быстрее исчезает.|Totem speed.
+Totem Spin|Вращение тотема|0% — без вращения.|Totem spin.
+Main Hand Size|Осн. рука: размер|Размер предмета основной руки.|
+Main Hand X|Осн. рука: X|Больше — правее.|Higher moves right.
+Main Hand Y|Осн. рука: Y|Больше — выше.|Higher moves up.
+Main Hand Z|Осн. рука: Z|Больше — ближе к камере, меньше — дальше.|Higher is closer to the camera.
+Offhand Size|Вторая рука: размер|Размер предмета второй руки.|
+Offhand X|Вторая рука: X|Больше — правее.|Higher moves right.
+Offhand Y|Вторая рука: Y|Больше — выше.|Higher moves up.
+Offhand Z|Вторая рука: Z|Больше — ближе к камере, меньше — дальше.|Higher is closer to the camera.
+Hands and Food|Руки и еда|Размер и место каждой руки, анимация еды.|Size and position of each hand, eating animation.
+Eating Animation|Анимация еды|Свой размер и плавное покачивание при еде и питье.|
+Eating Size|Еда: размер|Размер еды и зелий во время использования.|Food and potion size while using.
+Eating X|Еда: X|Сдвиг вправо или влево во время еды.|Left or right while eating.
+Eating Y|Еда: Y|Сдвиг вверх или вниз во время еды.|Up or down while eating.
+Eating Z|Еда: Z|Ближе или дальше во время еды.|Closer or farther while eating.
+Eating Bob|Еда: покачивание|0% — еда неподвижна.|0% keeps the food still.
+Hands Reset|Сбросить руки|Вернуть настройки рук и еды.|
+Block Scale|Размер блоков|Свой размер каждого блока. Умножается на общий.|Own size per block, on top of HUD Scale.
+Scale: Watermark|Размер: водяной знак|Только этот блок. В редакторе HUD — колесо мыши.|This block only. In the HUD editor use the wheel.
+Scale: Keystrokes|Размер: клавиши|Только этот блок. В редакторе HUD — колесо мыши.|This block only. In the HUD editor use the wheel.
+Scale: TargetHUD|Размер: карточка цели|Только этот блок. В редакторе HUD — колесо мыши.|This block only. In the HUD editor use the wheel.
+Scale: Glass Bars|Размер: стекл. полоски|Только этот блок. В редакторе HUD — колесо мыши.|This block only. In the HUD editor use the wheel.
+Scale: Health Card|Размер: карточка ХП|Только этот блок. В редакторе HUD — колесо мыши.|This block only. In the HUD editor use the wheel.
+Scale: Armor|Размер: броня|Только этот блок. В редакторе HUD — колесо мыши.|This block only. In the HUD editor use the wheel.
+Alerts|Предупреждения|Карточки справа внизу о зельях и броне.|Bottom-right cards for potions and armor.
+Alert: Potions|Конец зелий|Сила, скорость, огнестойкость, невидимость: за 5 секунд.|
+Alert: Armor|Поломка брони|Когда прочность брони ниже 20%.|
+Spawn Player Boost|Оптимизация игроков на спавне|Лимит игроков, без теней и лишних слоёв, быстрые ники. В Ultra FPS включена всегда|Crowd optimization, always on in Ultra FPS
+Nearby Player Limit|Лимит игроков рядом|Рисуются только самые ближайшие игроки|Only the closest players are drawn
+Spawn Boost Key|Клавиша оптимизации спавна|Нажмите и затем клавишу. Delete или ПКМ — снять, Esc — отмена|Click, then press a key. Delete or RMB clears
+Fast World Render|Ускорение рендера мира|Листва без внутренних граней, без дальнего дыма, анимация воды и огня замирает вдали от них. В Ultra FPS включено всегда|Culls inner leaves and far smoke, freezes fluid animation when none is near. On in Ultra FPS
+Jump Echo|Эхо круга|Второй контур, поднимающийся над землёй.|A second ring rising above the ground.
+Trail Sparks|Искры шлейфа|Мелкие искры за лентой.|Small sparks behind the ribbon.
+Dynamic Light|Динамический свет|Факел, фонарь и другие светящиеся предметы в руке освещают всё вокруг.|Held light sources light up the world around you.
+Light Radius|Радиус света|Как далеко светит предмет в руке.|How far the held item shines.
+Light Strength|Яркость света|Насколько сильный свет от предмета.|Held light strength.
+Aura Light|Цветная аура света|Мягкая подсветка под ногами в цвет темы меню.|Soft theme-colored light under your feet.
+Ground Glow|Отблеск на земле|Круги прыжка и вспышки удара освещают землю.|Jump circles and hit flashes light the ground.
+HandGlow|Свечение рук|Неоновый контур своих рук от первого и третьего лица.|Neon outline around your hands.
+Weapon Glow|Свечение оружия|Неоновый контур предмета в руке по его силуэту.|Neon rim around the held item.
+Weapon Glow Color|Цвет подсветки|Свой, цвет темы, градиент или радуга. Действует на оружие, руки, дугу и искры.|Custom, theme, gradient or rainbow.
+Weapon Glow Hue|Свой оттенок|Для режимов «Свой» и «Градиент».|For Custom and Gradient.
+Weapon Glow Hue 2|Второй оттенок|Второй цвет градиента.|Second gradient color.
+Weapon Glow Power|Сила свечения|Яркость контура и дуги.|Glow intensity.
+Weapon Sparkles|Искры на лезвии|Мерцающие звёздочки вокруг предмета в руке.|Twinkling stars around the blade.
+Ghost Chams|Призрачное оружие|Полупрозрачный предмет с ярким контуром.|Translucent weapon with a bright outline.
+Ghost Opacity|Плотность призрака|Насколько виден призрачный предмет.|Ghost opacity.

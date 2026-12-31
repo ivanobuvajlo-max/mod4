@@ -1,0 +1,59 @@
+{
+ "targets": {
+  "tmp": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/grade",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": false
+    }
+   ],
+   "output": "tmp",
+   "uniforms": {
+    "GradeConfig": [
+     {
+      "name": "Tint",
+      "type": "vec4",
+      "value": [
+       0.74,
+       0.7,
+       1.0,
+       0.44
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "tmp",
+     "bilinear": false
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

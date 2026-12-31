@@ -5,4 +5,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'armorhud'
+rootProject.name = 'Lumen_v58'

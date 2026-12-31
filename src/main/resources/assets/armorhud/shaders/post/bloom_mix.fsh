@@ -12,6 +12,9 @@ layout(std140) uniform MixConfig {
 
 void main() {
     vec4 base = texture(InSampler, texCoord);
-    vec3 glow = texture(BloomSampler, texCoord).rgb;
-    fragColor = vec4(base.rgb + min(glow * Intensity, 1.0) * (1.0 - base.rgb * 0.85), 1.0);
+    vec3 glow = texture(BloomSampler, texCoord).rgb * Intensity;
+    // мягкий тонмаппинг вместо жёсткого min(): яркие места не срезаются в плоское пятно
+    glow = glow / (1.0 + glow);
+    // screen-смешение: результат никогда не превышает 1, оттенки сохраняются
+    fragColor = vec4(base.rgb + glow * (1.0 - base.rgb), 1.0);
 }

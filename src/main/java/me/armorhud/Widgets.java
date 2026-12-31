@@ -8,7 +8,17 @@ import net.minecraft.screen.ScreenTexts;
 /** Свой вид кнопок и ползунков Minecraft: у разных видов разный стиль. */
 public class Widgets {
     public static boolean active() {
-        return MainMenuScreen.enabled && !MainMenuScreen.useVanilla;
+        if (!MainMenuScreen.enabled || MainMenuScreen.useVanilla) {
+            return false;
+        }
+        var client = net.minecraft.client.MinecraftClient.getInstance();
+        var screen = client.currentScreen;
+        // Настройки, миры и серверы остаются обычными.
+        if (screen instanceof net.minecraft.client.gui.screen.option.OptionsScreen
+                || screen instanceof net.minecraft.client.gui.screen.option.GameOptionsScreen) {
+            return false;
+        }
+        return client.world != null || screen != null && screen.getClass().getName().startsWith("me.armorhud");
     }
 
     public static float ease(float current, boolean on, float seconds) {

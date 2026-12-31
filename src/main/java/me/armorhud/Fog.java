@@ -1,7 +1,5 @@
 package me.armorhud;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.particle.ParticleTypes;
 import org.joml.Vector4f;
 
 /** Мягкий цветной туман и летающие пылинки. */
@@ -19,15 +17,28 @@ public class Fog {
     public static int end = 128;        // блоки: где он полностью плотный
     public static final String[] DUST_NAMES = {"Пепел", "Светлячки", "Сакура", "Снежинки", "Души"};
     public static int dustType = 0;
-    public static int dustAmount = 3;  // штук за тик
+    public static int dustAmount = 3;  // густота: на единицу 16 пылинок
     public static int dustRadius = 12; // блоков
+
+    public static boolean sync = false; // брать цвет у неба или темы
 
     private static float shownR, shownG, shownB;
     private static long tintAt;
+    private static int wanted;
+    private static long wantedAt;
 
     /** Цвет выбранного пункта; «Переливы» плавно гуляют от голубого к розовому. */
     private static int target() {
         long now = System.currentTimeMillis();
+        if (sync) {
+            if (SunsetSky.active()) {
+                return SunsetSky.horizonColor() & 0xFFFFFF;
+            }
+            if (Sky.preset != 0) {
+                return Sky.glowColor() & 0xFFFFFF;
+            }
+            return me.armorhud.core.ThemeEngine.primaryColor() & 0xFFFFFF;
+        }
         if (preset < COLORS.length) {
             return COLORS[preset];
         }
@@ -53,20 +64,6 @@ public class Fog {
         return java.awt.Color.HSBtoRGB(h, s, v) & 0xFFFFFF;
     }
 
-    /** Для колорпикера: текущий «свой» цвет в формате 0xRRGGBB. */
-    public static int customColor() {
-        return java.awt.Color.HSBtoRGB(hue / 360f, saturation / 100f, value / 100f) & 0xFFFFFF;
-    }
-
-    /** Для колорпикера: задаёт цвет 0xRRGGBB и включает пункт «Свой». */
-    public static void setCustomColor(int rgb) {
-        float[] hsb = java.awt.Color.RGBtoHSB((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, null);
-        hue = Math.round(hsb[0] * 360f);
-        saturation = Math.round(hsb[1] * 100f);
-        value = Math.round(hsb[2] * 100f);
-        preset = COLORS.length;
-    }
-
     /** Метка в альфе цвета: по ней fog.glsl включает плавную кривую и узнаёт плотность. */
     public static float marker() {
         return 0.999f + Math.max(1, Math.min(10, level)) * 0.00005f;
@@ -75,8 +72,15 @@ public class Fog {
     /** Смешивает цвет тумана игры с выбранным. Ночью туман остаётся тёмным. */
     public static void tint(Vector4f color) {
         float light = Math.max(0.15f, Math.min(1f, Math.max(color.x, Math.max(color.y, color.z))));
-        int rgb = target();
         long now = System.currentTimeMillis();
+        if (now - wantedAt > 100) { // небо и время меняются медленно: не чаще 10 раз в секунду
+            wantedAt = now;
+            wanted = target();
+        }
+        int rgb = wanted;
+        if (sync && SunsetSky.active()) {
+            light = SunsetSky.brightness / 100f; // картинка неба ночью не темнеет — туман тоже
+        }
         // Цвет меняется плавно, без скачков; после перерыва берётся сразу.
         float k = now - tintAt > 1_000 ? 1f : Polish.ease((now - tintAt) / 1000f, 2f);
         tintAt = now;
@@ -86,26 +90,5 @@ public class Fog {
         color.x += (shownR * light - color.x) * 0.85f;
         color.y += (shownG * light - color.y) * 0.85f;
         color.z += (shownB * light - color.z) * 0.85f;
-    }
-
-    /** Несколько пылинок вокруг игрока каждый тик. */
-    public static void spawnDust(MinecraftClient client) {
-        if (!dust || client.world == null || client.player == null || client.isPaused()) {
-            return;
-        }
-        var type = switch (dustType) {
-            case 1 -> ParticleTypes.END_ROD;
-            case 2 -> ParticleTypes.CHERRY_LEAVES;
-            case 3 -> ParticleTypes.SNOWFLAKE;
-            case 4 -> ParticleTypes.SOUL_FIRE_FLAME;
-            default -> ParticleTypes.WHITE_ASH;
-        };
-        int amount = Polish.lite() ? Math.max(1, dustAmount / 2) : dustAmount;
-        for (int i = 0; i < amount; i++) {
-            double x = client.player.getX() + (Math.random() - 0.5) * 2 * dustRadius;
-            double y = client.player.getY() + Math.random() * 8;
-            double z = client.player.getZ() + (Math.random() - 0.5) * 2 * dustRadius;
-            client.world.addParticleClient(type, x, y, z, 0, 0, 0);
-        }
     }
 }

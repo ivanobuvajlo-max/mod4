@@ -16,6 +16,10 @@ public class ArmorHud implements ClientModInitializer {
     public void onInitializeClient() {
         // Сначала читаем сохранённые настройки.
         Config.load();
+        me.armorhud.core.VisualCore.init();
+
+        // Папка музыки создаётся при запуске игры.
+        Music.init();
 
         // Клавиши и частицы при ударе.
         KeyBinds.register();
@@ -23,6 +27,7 @@ public class ArmorHud implements ClientModInitializer {
         Lines.register();
         HudTweaks.register();
         Hotbar.register();
+        GlassBars.register();
         Packs.register();
 
         // Заменяем ванильный прицел своим (если он включён в меню).
@@ -41,6 +46,8 @@ public class ArmorHud implements ClientModInitializer {
         });
 
         // Наш HUD рисуется поверх остальных элементов.
+        HudElementRegistry.addLast(Identifier.of("armorhud", "target_esp"), TargetMarker::hud);
+        HudElementRegistry.addLast(Identifier.of("armorhud", "damage_numbers"), DamageNumbers::hud);
         HudElementRegistry.addLast(Identifier.of("armorhud", "armor"), HudRenderer::render);
         HudElementRegistry.addLast(Identifier.of("armorhud", "inventory"), InventoryPanel::render);
     }

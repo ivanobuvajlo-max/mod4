@@ -5,6 +5,7 @@ import me.armorhud.HandGlow;
 import me.armorhud.Models;
 import me.armorhud.Sword;
 import me.armorhud.ToolAnim;
+import me.armorhud.ViewModel;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
@@ -29,6 +30,7 @@ public class HeldItemRendererMixin {
     private void armorhud$sword(AbstractClientPlayerEntity player, float tickProgress, float pitch, Hand hand,
             float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
             OrderedRenderCommandQueue queue, int light, CallbackInfo ci) {
+        ToolAnim.sway(matrices, player, tickProgress);
         int tool = ToolAnim.kind(item);
         if (tool >= 0) {
             boolean left = (player.getMainArm() == Arm.LEFT) == (hand == Hand.MAIN_HAND);
@@ -42,13 +44,38 @@ public class HeldItemRendererMixin {
             boolean leftArm = (player.getMainArm() == Arm.LEFT) == (hand == Hand.MAIN_HAND);
             ToolAnim.apply(matrices, kind, swingProgress, leftArm);
         }
+        if (hand == Hand.MAIN_HAND && kind == 0) {
+            ToolAnim.blockPose(matrices, player.getMainArm() == Arm.LEFT);
+        }
         if (Features.lowShield && item.isOf(Items.SHIELD)) {
             matrices.translate(0f, -0.25f, 0f);
         }
+        // Свой размер для каждой руки и для еды.
+        ViewModel.resize(matrices, player, hand, item);
         if (item.isIn(ItemTags.SWORDS)) {
             boolean left = (player.getMainArm() == Arm.LEFT) == (hand == Hand.MAIN_HAND);
             HandGlow.sword(matrices, queue, left);
         }
+        if (!item.isEmpty()) {
+            me.armorhud.WeaponGlow.firstPerson(matrices, queue, Models.apply(item),
+                (player.getMainArm() == Arm.LEFT) == (hand == Hand.MAIN_HAND));
+        }
+    }
+
+    // Сдвиг рук и еды. Пара push/pop, чтобы настройки одной руки не переходили на другую.
+    @Inject(method = "renderFirstPersonItem", at = @At("HEAD"))
+    private void armorhud$viewStart(AbstractClientPlayerEntity player, float tickProgress, float pitch, Hand hand,
+            float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
+            OrderedRenderCommandQueue queue, int light, CallbackInfo ci) {
+        matrices.push();
+        ViewModel.move(matrices, player, tickProgress, hand, item);
+    }
+
+    @Inject(method = "renderFirstPersonItem", at = @At("RETURN"))
+    private void armorhud$viewEnd(AbstractClientPlayerEntity player, float tickProgress, float pitch, Hand hand,
+            float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
+            OrderedRenderCommandQueue queue, int light, CallbackInfo ci) {
+        matrices.pop();
     }
 
     // Как в 1.7: меч не опускается после удара, пока ждёт перезарядку.
@@ -71,6 +98,8 @@ public class HeldItemRendererMixin {
     @ModifyArg(method = "renderFirstPersonItem", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/client/render/item/HeldItemRenderer;renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemDisplayContext;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;I)V"), index = 1)
     private ItemStack armorhud$model(ItemStack item) {
-        return Models.apply(item);
+        ItemStack look = Models.apply(item);
+        // Призрачный режим: вместо плотной модели рисуется прозрачный силуэт.
+        return me.armorhud.WeaponGlow.ghosted(look) ? ItemStack.EMPTY : look;
     }
 }

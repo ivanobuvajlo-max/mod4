@@ -6,25 +6,29 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 
 /** Список активных эффектов с таймерами справа. */
 public class EffectsPanel {
+    private static final java.util.Map<Object, Memo[]> MEMOS = new java.util.IdentityHashMap<>();
 
     public static void draw(DrawContext context, MinecraftClient client) {
         int y = 56; // ниже ванильных значков эффектов
 
         for (StatusEffectInstance effect : client.player.getStatusEffects()) {
             if (Fullbright.ours(effect)) continue;
-            String name = effect.getEffectType().value().getName().getString();
-            if (effect.getAmplifier() > 0) {
-                name += " " + (effect.getAmplifier() + 1);
+            Memo[] memo = MEMOS.computeIfAbsent(effect.getEffectType().value(), k -> new Memo[] {new Memo(), new Memo()});
+            if (memo[0].stale(effect.getAmplifier())) {
+                String base = effect.getEffectType().value().getName().getString();
+                memo[0].text = effect.getAmplifier() > 0 ? base + " " + (effect.getAmplifier() + 1) : base;
             }
+            String name = memo[0].text;
 
             // В одной секунде 20 тиков.
             int seconds = effect.getDuration() / 20;
-            String time = effect.isInfinite()
-                ? "∞"
-                : String.format("%d:%02d", seconds / 60, seconds % 60);
+            if (memo[1].stale(effect.isInfinite() ? -1 : seconds)) {
+                memo[1].text = effect.isInfinite() ? "∞" : seconds / 60 + ":" + InfoPanel.two(seconds % 60);
+            }
+            String time = memo[1].text;
 
-            int nameWidth = client.textRenderer.getWidth(name);
-            int timeWidth = client.textRenderer.getWidth(time);
+            int nameWidth = Txt.width(Fonts.get(), name);
+            int timeWidth = Txt.width(Fonts.get(), time);
             int width = Math.max(90, nameWidth + timeWidth + 20);
             int x = context.getScaledWindowWidth() - width - 4;
 
@@ -34,8 +38,8 @@ public class EffectsPanel {
 
             Ui.panel(context, x, y, width, 14, 5, Theme.rgb(), 0.1f);
             context.fill(x, y, x + 2, y + 14, effectColor);
-            context.drawTextWithShadow(client.textRenderer, name, x + 6, y + 3, 0xFFFFFFFF);
-            context.drawTextWithShadow(client.textRenderer, time, x + width - 4 - timeWidth, y + 3, timeColor);
+            Txt.draw(context, Fonts.of(context), name, x + 6, y + 3, 0xFFFFFFFF);
+            Txt.draw(context, Fonts.of(context), time, x + width - 4 - timeWidth, y + 3, timeColor);
 
             y += 16;
         }

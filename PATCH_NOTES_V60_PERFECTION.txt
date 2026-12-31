@@ -1,0 +1,15 @@
+Lumen V60 Perfection — changes applied
+
+- Added six built-in sky palette definitions and smooth time-based palette interpolation state.
+- Added GUI controls and persistent config values for sky transition, speed, hue and fog sync.
+- Added Hide Sky Reflection setting; reflection shader now suppresses sky sampling when enabled.
+- Removed per-pixel randomized SSR step length and added screen-edge fade to reduce shimmer/noisy edges.
+- Added PCM16 44.1 kHz resampling after decoding before OpenAL upload.
+- Suppressed the literal Player label for invisible ArmorStand holograms in the spawn-label command path.
+- Reduced the ClickGUI title scale slightly.
+
+Validation note
+- All resource JSON files were parsed successfully.
+- A Gradle build could not be completed in this environment: Gradle wrapper needs to download Gradle 9.2.0, but network DNS access to services.gradle.org is unavailable. Therefore this archive is source-patched, not represented as a successfully compiled binary.
+- AAC/M4A decoding is not bundled by the current project dependencies. JLayer decodes MP3; STB decodes OGG; Java Sound handles supported WAV formats. Resampling normalizes decoded streams to 44.1 kHz PCM16.
+- GPU depth-mask behavior for every individual third-person effect renderer was not globally rewritten; doing so safely requires targeted edits against each renderer and runtime verification.

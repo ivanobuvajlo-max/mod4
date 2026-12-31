@@ -7,14 +7,10 @@ import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
-/** Перетаскивание блоков HUD мышью. R — сбросить, Esc — выйти. */
+/** Перетаскивание блоков HUD мышью без меню. R — сбросить, Esc — выйти. */
 public class HudEditorScreen extends Screen {
-    private HudGroup dragged;
-    private double grabX;
-    private double grabY;
-
     public HudEditorScreen() {
-        super(Text.literal("Положение HUD"));
+        super(Text.literal("HUD Layout"));
     }
 
     @Override
@@ -24,82 +20,51 @@ public class HudEditorScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        for (HudGroup group : HudGroup.values()) {
-            if (!shown(group)) {
-                continue;
-            }
-            int[] box = HudRenderer.bounds(group, client, width);
-            int color = group == dragged ? 0xFFFF4DA6 : Theme.accent();
-
-            context.fill(box[0], box[1], box[0] + box[2], box[1] + 1, color);
-            context.fill(box[0], box[1] + box[3] - 1, box[0] + box[2], box[1] + box[3], color);
-            context.fill(box[0], box[1], box[0] + 1, box[1] + box[3], color);
-            context.fill(box[0] + box[2] - 1, box[1], box[0] + box[2], box[1] + box[3], color);
-
-            if (inside(mouseX, mouseY, box)) {
-                context.drawTextWithShadow(textRenderer, group.label, mouseX + 8, mouseY + 8, 0xFFFFFFFF);
-            }
-        }
-        context.drawCenteredTextWithShadow(textRenderer, "Тяните блоки мышью. R — сброс, Esc — готово",
-            width / 2, height / 2, 0xFFFFFFFF);
+        HudDrag.draw(context, client, width, height, mouseX, mouseY);
+        String hint = Lang.russian ? "Тяни блоки мышью, колесо — размер. R — сброс, Esc — готово"
+            : "Drag to move, scroll to resize. R — reset, Esc — done";
+        Txt.centered(context, Fonts.of(context), hint, width / 2, height / 2, 0xFFFFFFFF);
         super.render(context, mouseX, mouseY, delta);
-    }
-
-    /** Выключенные плашка и компас не должны перехватывать мышь друг у друга. */
-    private static boolean shown(HudGroup group) {
-        return (group != HudGroup.PLATE || Plate.enabled) && (group != HudGroup.COMPASS || Polish.compass);
-    }
-
-    private static boolean inside(double x, double y, int[] box) {
-        return x >= box[0] && x < box[0] + box[2] && y >= box[1] && y < box[1] + box[3];
     }
 
     @Override
     public boolean mouseClicked(Click click, boolean doubled) {
-        for (HudGroup group : HudGroup.values()) {
-            int[] box = HudRenderer.bounds(group, client, width);
-            if (shown(group) && inside(click.x(), click.y(), box)) {
-                dragged = group;
-                grabX = click.x() - box[0];
-                grabY = click.y() - box[1];
-                return true;
-            }
+        if (click.button() == 0 && HudDrag.press(client, click.x(), click.y(), width)) {
+            return true;
         }
         return super.mouseClicked(click, doubled);
     }
 
     @Override
     public boolean mouseDragged(Click click, double offsetX, double offsetY) {
-        if (dragged == null) {
-            return super.mouseDragged(click, offsetX, offsetY);
-        }
-        int[] box = HudRenderer.bounds(dragged, client, width);
-        // Не даём блоку уехать за край экрана.
-        int x = (int) Math.max(0, Math.min(width - box[2], click.x() - grabX));
-        int y = (int) Math.max(0, Math.min(height - box[3], click.y() - grabY));
-        dragged.dx += x - box[0];
-        dragged.dy += y - box[1];
-        return true;
+        return HudDrag.drag(client, click.x(), click.y(), width, height)
+            || super.mouseDragged(click, offsetX, offsetY);
     }
 
     @Override
     public boolean mouseReleased(Click click) {
-        dragged = null;
-        Config.save();
+        HudDrag.release(client, width, height);
         return super.mouseReleased(click);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+        return HudDrag.resize(client, mouseX, mouseY, width, verticalAmount)
+            || super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
     }
 
     @Override
     public boolean keyPressed(KeyInput input) {
         if (input.key() == GLFW.GLFW_KEY_R) {
-            for (HudGroup group : HudGroup.values()) {
-                group.dx = 0;
-                group.dy = 0;
-            }
-            Config.save();
+            HudDrag.reset();
             return true;
         }
         return super.keyPressed(input);
+    }
+
+    @Override
+    public void removed() {
+        HudDrag.release(client, width, height);
     }
 
     @Override

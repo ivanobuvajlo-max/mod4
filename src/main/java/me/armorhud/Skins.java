@@ -24,6 +24,8 @@ public class Skins {
 
     private static boolean loaded;
     private static boolean fileReady;
+    private static final AssetInfo.TextureAssetInfo[] builtIn = new AssetInfo.TextureAssetInfo[KEYS.length];
+    private static AssetInfo.TextureAssetInfo custom;
 
     public static Path file() {
         return FabricLoader.getInstance().getConfigDir().resolve("armorhud-skin.png");
@@ -44,13 +46,19 @@ public class Skins {
             return null;
         }
         if (skin <= KEYS.length) {
-            return new AssetInfo.TextureAssetInfo(Identifier.of("armorhud", "skin/" + KEYS[skin - 1]));
+            if (builtIn[skin - 1] == null) {
+                builtIn[skin - 1] = new AssetInfo.TextureAssetInfo(Identifier.of("armorhud", "skin/" + KEYS[skin - 1]));
+            }
+            return builtIn[skin - 1];
         }
         if (!loaded) {
             loaded = true;
             fileReady = load();
         }
-        return fileReady ? new AssetInfo.TextureAssetInfo(Identifier.of("armorhud", "skin/custom")) : null;
+        if (fileReady && custom == null) {
+            custom = new AssetInfo.TextureAssetInfo(Identifier.of("armorhud", "skin/custom"));
+        }
+        return fileReady ? custom : null;
     }
 
     private static boolean load() {

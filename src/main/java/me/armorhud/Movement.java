@@ -17,7 +17,7 @@ public class Movement {
             return;
         }
         boolean onGround = client.player.isOnGround();
-        if (wasOnGround && !onGround && client.player.getVelocity().y > 0) {
+        if (wasOnGround && !onGround && !CombatFocus.active() && client.player.getVelocity().y > 0) {
             jump(client);
         }
         wasOnGround = onGround;
@@ -39,6 +39,7 @@ public class Movement {
                 for (int i = 0; i < 32; i++) {
                     double a = Math.PI * 2 * i / 32;
                     client.world.addParticleClient(dust, x + Math.cos(a) * 0.8, y, z + Math.sin(a) * 0.8, 0, 0, 0);
+                    ParticleGlow.dust(x + Math.cos(a) * 0.8, y, z + Math.sin(a) * 0.8, HitParticles.color());
                 }
             }
             case 4 -> {
@@ -46,6 +47,7 @@ public class Movement {
                     double a = Math.PI * 4 * i / 48;
                     client.world.addParticleClient(dust, x + Math.cos(a) * 0.7, y + i / 40.0,
                         z + Math.sin(a) * 0.7, 0, 0, 0);
+                    ParticleGlow.dust(x + Math.cos(a) * 0.7, y + i / 40.0, z + Math.sin(a) * 0.7, HitParticles.color());
                 }
             }
             case 5 -> {

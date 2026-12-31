@@ -1,5 +1,7 @@
 package me.armorhud.mixin;
 
+import me.armorhud.FriendsScreen;
+import me.armorhud.MainMenuScreen;
 import me.armorhud.MenuScreen;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
@@ -17,7 +19,9 @@ public class OpenAnimMixin {
 
     @Unique private boolean armorhud$skip() {
         Object screen = this;
-        return screen instanceof MenuScreen || screen instanceof net.minecraft.client.gui.screen.ChatScreen || screen instanceof HandledScreen<?>;
+        return screen instanceof MenuScreen || screen instanceof MainMenuScreen
+            || screen instanceof FriendsScreen
+            || screen instanceof net.minecraft.client.gui.screen.ChatScreen || screen instanceof HandledScreen<?>;
     }
 
     @Inject(method = "renderWithTooltip", at = @At(value = "INVOKE",

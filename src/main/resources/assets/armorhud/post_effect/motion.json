@@ -1,0 +1,88 @@
+{
+ "targets": {
+  "cur": {},
+  "prev": {
+   "persistent": true
+  }
+ },
+ "passes": [
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/motion",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Prev",
+     "target": "prev",
+     "bilinear": true
+    }
+   ],
+   "output": "cur",
+   "uniforms": {
+    "MotionConfig": [
+     {
+      "name": "Keep",
+      "type": "float",
+      "value": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "cur",
+     "bilinear": true
+    }
+   ],
+   "output": "prev",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "cur",
+     "bilinear": true
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

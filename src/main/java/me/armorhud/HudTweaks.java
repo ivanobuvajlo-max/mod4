@@ -3,7 +3,6 @@ package me.armorhud;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
@@ -53,8 +52,12 @@ public class HudTweaks {
                 || player == client.player) {
             return name;
         }
+        // В толпе дальние ники не нужны: выходим до проверки видимости лучом.
+        if (SpawnBoost.hideName(player.squaredDistanceTo(client.player))) {
+            return null;
+        }
         // За стеной ник не показывается совсем (обычная игра показывает его бледным).
-        if (!client.player.canSee(player)) {
+        if (!Sight.canSee(client, player)) {
             return null;
         }
         if (health == 0) {

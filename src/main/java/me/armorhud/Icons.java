@@ -8,9 +8,9 @@ import net.minecraft.item.Items;
 /** Значки разделов и карточек меню: обычные предметы Minecraft. */
 public class Icons {
     private static final String[] WORDS = {
-        "Плащ", "Крыл", "Звук", "Небо", "Звёзд", "Туман", "Пылинк", "Свечение", "Сияние", "Частиц",
-        "Меч", "Кирка", "Топор", "Прыж", "Стрел", "Шляпа", "Нимб", "Шлейф", "огонь", "щит",
-        "Компас", "Броня", "Здоровье", "FPS", "Часы", "время", "Координаты", "Биом", "Тема", "Профиль"};
+        "Cape", "Wing", "Sound", "Sky", "Star", "Fog", "Dust", "Glow", "Aurora", "Particle",
+        "Sword", "Pickaxe", "Axe", "Jump", "Arrow", "Hat", "Halo", "Trail", "Fire", "Shield",
+        "Compass", "Armor", "Health", "FPS", "Clock", "Time", "Coords", "Biome", "Theme", "Profile"};
     private static final Item[] ITEMS = {
         Items.ELYTRA, Items.FEATHER, Items.NOTE_BLOCK, Items.ENDER_EYE, Items.NETHER_STAR, Items.PHANTOM_MEMBRANE,
         Items.GLOWSTONE_DUST, Items.GLOWSTONE, Items.END_CRYSTAL, Items.BLAZE_POWDER,
@@ -19,18 +19,15 @@ public class Icons {
         Items.COMPASS, Items.IRON_CHESTPLATE, Items.GOLDEN_APPLE, Items.REDSTONE, Items.CLOCK, Items.CLOCK,
         Items.MAP, Items.GRASS_BLOCK, Items.PAINTING, Items.BOOK};
 
+    private static final java.util.Map<Item, ItemStack> STACKS = new java.util.IdentityHashMap<>();
+
     private static Item tabItem(String tab) {
         return switch (tab) {
-            case "Визуалы" -> Items.NETHER_STAR;
-            case "Небо" -> Items.CLOCK;
+            case "Combat" -> Items.TARGET;
+            case "Visuals" -> Items.NETHER_STAR;
+            case "Particles" -> Items.BLAZE_POWDER;
             case "HUD" -> Items.PAINTING;
-            case "Инфо" -> Items.BOOK;
-            case "Прицел" -> Items.SPYGLASS;
-            case "Меч" -> Items.DIAMOND_SWORD;
-            case "Анимации" -> Items.BLAZE_ROD;
-            case "Мир" -> Items.GRASS_BLOCK;
-            case "Цель" -> Items.TARGET;
-            case "Паки" -> Items.CHEST;
+            case "Music" -> Items.NOTE_BLOCK;
             default -> Items.COMPARATOR;
         };
     }
@@ -46,7 +43,12 @@ public class Icons {
         c.getMatrices().pushMatrix();
         c.getMatrices().translate(x, y);
         c.getMatrices().scale(scale, scale);
-        c.drawItem(new ItemStack(item), 0, 0);
+        if (Ui.fade < 1f) { // предметы нельзя сделать прозрачными: они вырастают из центра
+            c.getMatrices().translate(8f, 8f);
+            c.getMatrices().scale(Ui.fade, Ui.fade);
+            c.getMatrices().translate(-8f, -8f);
+        }
+        c.drawItem(STACKS.computeIfAbsent(item, ItemStack::new), 0, 0);
         c.getMatrices().popMatrix();
     }
 }

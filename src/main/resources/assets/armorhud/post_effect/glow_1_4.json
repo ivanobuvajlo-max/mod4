@@ -1,0 +1,176 @@
+{
+ "targets": {
+  "a": {
+   "width": 960,
+   "height": 540
+  },
+  "t": {
+   "width": 960,
+   "height": 540
+  },
+  "b": {
+   "width": 480,
+   "height": 270
+  },
+  "w": {
+   "width": 480,
+   "height": 270
+  },
+  "c": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/glow_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:entity_outline",
+     "bilinear": true
+    }
+   ],
+   "output": "a",
+   "uniforms": {
+    "GlowConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       1.395,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/glow_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "a",
+     "bilinear": true
+    }
+   ],
+   "output": "t",
+   "uniforms": {
+    "GlowConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       0.0,
+       0.698
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/glow_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "t",
+     "bilinear": true
+    }
+   ],
+   "output": "b",
+   "uniforms": {
+    "GlowConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       1.86,
+       0.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/glow_blur",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b",
+     "bilinear": true
+    }
+   ],
+   "output": "w",
+   "uniforms": {
+    "GlowConfig": [
+     {
+      "name": "Step",
+      "type": "vec2",
+      "value": [
+       0.0,
+       0.93
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/glow_compose",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:entity_outline",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Tight",
+     "target": "t",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Wide",
+     "target": "w",
+     "bilinear": true
+    }
+   ],
+   "output": "c",
+   "uniforms": {
+    "CompConfig": [
+     {
+      "name": "Intensity",
+      "type": "float",
+      "value": 1.45
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "c",
+     "bilinear": true
+    }
+   ],
+   "output": "minecraft:entity_outline",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -25,6 +25,8 @@ public class HudExtras {
         final String name;
         int count;
         long time;
+        int shown = -1;
+        String text;
 
         Entry(String name) {
             this.name = name;
@@ -33,6 +35,7 @@ public class HudExtras {
 
     private static final List<Entry> LOG = new ArrayList<>();
     private static Map<Item, Integer> last;
+    private static Map<Item, Integer> spare = new HashMap<>();
     private static Object lastWorld;
 
     /** Раз в тик: сравнивает инвентарь с прошлым. */
@@ -42,13 +45,12 @@ public class HudExtras {
             LOG.clear();
             return;
         }
-        Map<Item, Integer> now = new HashMap<>();
-        Map<Item, String> names = new HashMap<>();
+        Map<Item, Integer> now = spare;
+        now.clear();
         for (int i = 0; i < client.player.getInventory().size(); i++) {
             ItemStack stack = client.player.getInventory().getStack(i);
             if (!stack.isEmpty()) {
                 now.merge(stack.getItem(), stack.getCount(), Integer::sum);
-                names.put(stack.getItem(), stack.getItem().getName().getString());
             }
         }
         // С открытым окном предметы перекладывают, это не подбор.
@@ -56,10 +58,11 @@ public class HudExtras {
             now.forEach((item, count) -> {
                 int added = count - last.getOrDefault(item, 0);
                 if (added > 0) {
-                    add(names.get(item), added);
+                    add(item.getName().getString(), added);
                 }
             });
         }
+        spare = last != null ? last : new HashMap<>();
         last = now;
         lastWorld = client.world;
     }
@@ -67,7 +70,13 @@ public class HudExtras {
     private static void add(String name, int count) {
         long now = System.currentTimeMillis();
         LOG.removeIf(entry -> now - entry.time > LOG_LIFE);
-        Entry found = LOG.stream().filter(entry -> entry.name.equals(name)).findFirst().orElse(null);
+        Entry found = null;
+        for (Entry entry : LOG) {
+            if (entry.name.equals(name)) {
+                found = entry;
+                break;
+            }
+        }
         if (found == null) {
             found = new Entry(name);
         } else {
@@ -92,9 +101,13 @@ public class HudExtras {
             LOG.removeIf(entry -> now - entry.time > LOG_LIFE);
             int y = height / 2 - 10;
             for (Entry entry : LOG) {
-                String text = "+" + entry.count + " " + entry.name;
-                context.drawTextWithShadow(client.textRenderer, text,
-                    width - client.textRenderer.getWidth(text) - 6, y, 0xFF9DFFCB);
+                if (entry.shown != entry.count) {
+                    entry.shown = entry.count;
+                    entry.text = "+" + entry.count + " " + entry.name;
+                }
+                String text = entry.text;
+                Txt.draw(context, Fonts.of(context), text,
+                    width - Txt.width(Fonts.get(), text) - 6, y, 0xFF9DFFCB);
                 y += 11;
             }
         }
@@ -103,40 +116,66 @@ public class HudExtras {
         }
     }
 
+    private static final Memo SATURATION = new Memo();
+
     /** Строка справа над полоской голода. */
     private static void drawSaturation(DrawContext context, MinecraftClient client, int width, int height) {
-        String text = "Насыщ. " + Math.round(client.player.getHungerManager().getSaturationLevel() * 10) / 10f;
+        int level = Math.round(client.player.getHungerManager().getSaturationLevel() * 10);
         FoodComponent food = client.player.getMainHandStack().get(DataComponentTypes.FOOD);
         if (food == null) {
             food = client.player.getOffHandStack().get(DataComponentTypes.FOOD);
         }
-        if (food != null) {
-            text += " | еда: +" + food.nutrition() + " / +" + Math.round(food.saturation() * 10) / 10f;
-        }
-        context.drawTextWithShadow(client.textRenderer, text,
-            width / 2 + 91 - client.textRenderer.getWidth(text), height - 60, 0xFFFFCC33);
-    }
-
-    private static void drawCooldowns(DrawContext context, MinecraftClient client, int width, int height) {
-        Item[] items = {Items.ENDER_PEARL, Items.CHORUS_FRUIT, Items.SHIELD, Items.WIND_CHARGE, Items.GOAT_HORN};
-        List<ItemStack> active = new ArrayList<>();
-        List<Float> left = new ArrayList<>();
-        for (Item item : items) {
-            ItemStack stack = new ItemStack(item);
-            float progress = client.player.getItemCooldownManager().getCooldownProgress(stack, 0f);
-            if (progress > 0f) {
-                active.add(stack);
-                left.add(progress);
+        long meal = food == null ? -1 : (long) food.nutrition() << 32 | Math.round(food.saturation() * 10);
+        if (SATURATION.stale(level, meal)) {
+            SATURATION.text = "Насыщ. " + level / 10f;
+            if (food != null) {
+                SATURATION.text += " | еда: +" + food.nutrition() + " / +" + Math.round(food.saturation() * 10) / 10f;
             }
         }
-        int x = width / 2 - active.size() * 12;
+        String text = SATURATION.text;
+        Txt.draw(context, Fonts.of(context), text,
+            width / 2 + 91 - Txt.width(Fonts.get(), text), height - 60, 0xFFFFCC33);
+    }
+
+    private static final Item[] ITEMS = {Items.ENDER_PEARL, Items.CHORUS_FRUIT, Items.SHIELD, Items.WIND_CHARGE, Items.GOAT_HORN};
+    private static final ItemStack[] STACKS = new ItemStack[5];
+    private static final List<ItemStack> ACTIVE = new ArrayList<>(5);
+    private static final int[] LEFT = new int[5];
+    private static final Memo[] PERCENT = {new Memo(), new Memo(), new Memo(), new Memo(), new Memo()};
+
+    private static void drawCooldowns(DrawContext context, MinecraftClient client, int width, int height) {
+        Item[] items = ITEMS;
+        ACTIVE.clear();
+        for (int i = 0; i < items.length; i++) {
+            if (STACKS[i] == null) {
+                STACKS[i] = new ItemStack(items[i]);
+            }
+            float progress = client.player.getItemCooldownManager().getCooldownProgress(STACKS[i], 0f);
+            if (progress > 0f) {
+                LEFT[ACTIVE.size()] = (int) Math.ceil(progress * 100);
+                ACTIVE.add(STACKS[i]);
+            }
+        }
+        int x = width / 2 - ACTIVE.size() * 12;
+        if (TargetCard.enabled) { // справа внизу от прицела стоит карточка цели
+            x = Math.min(x, width / 2 + 22 - ACTIVE.size() * 24);
+        }
         int y = height / 2 + 22;
-        for (int i = 0; i < active.size(); i++) {
-            context.drawItem(active.get(i), x + 4, y);
-            String text = (int) Math.ceil(left.get(i) * 100) + "%";
-            context.drawTextWithShadow(client.textRenderer, text,
-                x + 12 - client.textRenderer.getWidth(text) / 2, y + 18, 0xFFFFFFFF);
+        for (int i = 0; i < ACTIVE.size(); i++) {
+            context.drawItem(ACTIVE.get(i), x + 4, y);
+            if (PERCENT[i].stale(LEFT[i])) {
+                PERCENT[i].text = LEFT[i] + "%";
+            }
+            String text = PERCENT[i].text;
+            Txt.draw(context, Fonts.of(context), text,
+                x + 12 - Txt.width(Fonts.get(), text) / 2, y + 18, 0xFFFFFFFF);
             x += 24;
         }
+    }
+
+    static void forgetWorld() {
+        lastWorld = null;
+        last = null;
+        LOG.clear();
     }
 }

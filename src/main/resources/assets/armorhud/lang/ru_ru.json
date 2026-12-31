@@ -1,4 +1,8 @@
 {
+  "key.armorhud.spawn": "Оптимизация спавна: вкл/выкл",
+  "key.armorhud.freelook": "Свободный обзор",
+  "key.armorhud.player": "Мини-плеер",
+  "key.armorhud.pause": "Пауза музыки",
   "key.category.armorhud.main": "Armor HUD",
   "key.armorhud.sky": "Сменить небо",
   "key.armorhud.darker": "Небо темнее",
@@ -8,5 +12,6 @@
   "key.armorhud.zoom": "Зум (держать)",
   "key.armorhud.copy": "Копировать координаты",
   "key.armorhud.mark": "Поставить метку",
-  "key.armorhud.marks": "Список меток"
+  "key.armorhud.marks": "Список меток",
+  "key.armorhud.reflect": "Отражения: переключить"
 }

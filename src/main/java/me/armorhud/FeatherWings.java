@@ -11,6 +11,25 @@ public class FeatherWings {
 
     private static final int[] SERAPH = {0xFFFFFF, 0xFFE7AE, 0xFFC845};
 
+    record Quad(double[] a, double[] b, double[] c, double[] d, int rgb) {}
+
+    private static final java.util.ArrayList<Quad> MESH = new java.util.ArrayList<>();
+    private static int meshLook = -1;
+    private static long meshFrame;
+
+    /** Готовая сетка крыла. Неподвижные виды строятся один раз, живые — до 60 раз в секунду. */
+    static java.util.List<Quad> mesh(int look, double time) {
+        boolean still = look == 2 || look == 3 || look == 5;
+        long frame = still ? 0 : (long) (time * 60);
+        if (look != meshLook || frame != meshFrame) {
+            meshLook = look;
+            meshFrame = frame;
+            MESH.clear();
+            build(look, time, (a, b, c, d, rgb) -> MESH.add(new Quad(a, b, c, d, rgb)));
+        }
+        return MESH;
+    }
+
     public static void build(int look, double time, Canvas canvas) {
         switch (look) {
             case 0 -> wing(canvas, SERAPH, time, 1.0, 0.0, 0.0);

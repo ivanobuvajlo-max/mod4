@@ -1,0 +1,249 @@
+{
+ "targets": {
+  "d0": {
+   "width": 480,
+   "height": 270
+  },
+  "d1": {
+   "width": 240,
+   "height": 135
+  },
+  "d2": {
+   "width": 120,
+   "height": 67
+  },
+  "d3": {
+   "width": 60,
+   "height": 34
+  },
+  "u2": {
+   "width": 120,
+   "height": 67
+  },
+  "u1": {
+   "width": 240,
+   "height": 135
+  },
+  "u0": {
+   "width": 480,
+   "height": 270
+  },
+  "c": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_extract",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    }
+   ],
+   "output": "d0",
+   "uniforms": {
+    "ExtractConfig": [
+     {
+      "name": "Threshold",
+      "type": "float",
+      "value": 0.95
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "d0",
+     "bilinear": true
+    }
+   ],
+   "output": "d1",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.9
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "d1",
+     "bilinear": true
+    }
+   ],
+   "output": "d2",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.9
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "d2",
+     "bilinear": true
+    }
+   ],
+   "output": "d3",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.9
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_up",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "d3",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Half",
+     "target": "d2",
+     "bilinear": true
+    }
+   ],
+   "output": "u2",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.9
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_up",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "u2",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Half",
+     "target": "d1",
+     "bilinear": true
+    }
+   ],
+   "output": "u1",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.9
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_up",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "u1",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Half",
+     "target": "d0",
+     "bilinear": true
+    }
+   ],
+   "output": "u0",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.9
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_mix",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Bloom",
+     "target": "u0",
+     "bilinear": true
+    }
+   ],
+   "output": "c",
+   "uniforms": {
+    "MixConfig": [
+     {
+      "name": "Intensity",
+      "type": "float",
+      "value": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "c",
+     "bilinear": true
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

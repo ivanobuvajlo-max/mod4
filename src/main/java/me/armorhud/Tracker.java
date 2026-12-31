@@ -118,8 +118,16 @@ public class Tracker {
         return dimension(client);
     }
 
+    private static Object dimensionKey;
+    private static String dimensionName;
+
     private static String dimension(MinecraftClient client) {
-        return client.world.getRegistryKey().getValue().toString();
+        Object key = client.world.getRegistryKey();
+        if (key != dimensionKey) {
+            dimensionKey = key;
+            dimensionName = client.world.getRegistryKey().getValue().toString();
+        }
+        return dimensionName;
     }
 
     private static Path file() {
@@ -222,6 +230,8 @@ public class Tracker {
             : world.equals("minecraft:the_end") ? " (Энд)" : " (обычный мир)");
     }
 
+    private static final Memo SUPPLIES = new Memo(), PLAYED = new Memo();
+
     public static void addLines(MinecraftClient client, List<String> lines) {
         if (Features.counters) {
             int arrows = 0;
@@ -239,11 +249,17 @@ public class Tracker {
                     food += stack.getCount();
                 }
             }
-            lines.add("Стрелы " + arrows + " | Тотемы " + totems + " | Еда " + food);
+            if (SUPPLIES.stale((long) arrows << 32 | totems, food)) {
+                SUPPLIES.text = "Стрелы " + arrows + " | Тотемы " + totems + " | Еда " + food;
+            }
+            lines.add(SUPPLIES.text);
         }
         if (Features.session) {
             long seconds = (System.currentTimeMillis() - START) / 1000;
-            lines.add(String.format("В игре: %d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60));
+            if (PLAYED.stale(seconds)) {
+                PLAYED.text = "В игре: " + seconds / 3600 + ":" + InfoPanel.two(seconds / 60 % 60) + ":" + InfoPanel.two(seconds % 60);
+            }
+            lines.add(PLAYED.text);
         }
         if (Features.death && deathPos != null) {
             lines.add(describe(client, "Смерть", deathPos, deathWorld));

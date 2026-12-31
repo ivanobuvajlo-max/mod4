@@ -23,6 +23,13 @@ public class KeyBinds {
     private static KeyBinding copy;
     private static KeyBinding mark;
     private static KeyBinding marks;
+    private static KeyBinding freeLook;
+    private static KeyBinding player;
+    private static KeyBinding pause;
+    private static KeyBinding reflect;
+    private static KeyBinding spawn;
+    private static int zoomBefore;
+    private static Object seenWorld;
 
     public static void register() {
         category = KeyBinding.Category.create(Identifier.of("armorhud", "main"));
@@ -39,6 +46,13 @@ public class KeyBinds {
         mark = create("mark", GLFW.GLFW_KEY_M);
         marks = create("marks", GLFW.GLFW_KEY_APOSTROPHE);
 
+        freeLook = create("freelook", GLFW.GLFW_KEY_LEFT_ALT);
+        player = create("player", GLFW.GLFW_KEY_O);
+        pause = create("pause", GLFW.GLFW_KEY_I);
+        reflect = create("reflect", GLFW.GLFW_KEY_V);
+
+        spawn = create("spawn", GLFW.GLFW_KEY_UNKNOWN); // по умолчанию не назначена
+
         ClientTickEvents.END_CLIENT_TICK.register(KeyBinds::tick);
     }
 
@@ -47,13 +61,44 @@ public class KeyBinds {
         return KeyBindingHelper.registerKeyBinding(binding);
     }
 
+    static boolean isMenuKey(net.minecraft.client.input.KeyInput input) {
+        return menu != null && menu.matchesKey(input);
+    }
+
+    static String spawnKeyName() {
+        return spawn == null || spawn.isUnbound() ? "—" : spawn.getBoundKeyLocalizedText().getString();
+    }
+
+    /** null снимает назначение. */
+    static void bindSpawn(net.minecraft.client.input.KeyInput input) {
+        spawn.setBoundKey(input == null ? InputUtil.UNKNOWN_KEY : InputUtil.fromKeyCode(input));
+        KeyBinding.updateKeysByCode();
+        MinecraftClient.getInstance().options.write();
+    }
+
+    /** Яркость того неба, что сейчас на экране. */
+    private static int skyLight(int direction) {
+        if (SunsetSky.active()) {
+            SunsetSky.brightness = Math.max(20, Math.min(100, SunsetSky.brightness + direction * 10));
+            return SunsetSky.brightness;
+        }
+        Sky.changeBrightness(direction * 0.1f);
+        return Math.round(Sky.brightness * 100);
+    }
+
     /** Вызывается каждый игровой тик. */
     private static void tick(MinecraftClient client) {
+        if (client.world != seenWorld) { // смена мира или сервера, в том числе через прокси
+            seenWorld = client.world;
+            WorldCache.clear();
+        }
         // Зум работает, пока клавиша зажата и не открыт никакой экран.
         boolean wasZooming = Extras.zooming;
         Extras.zooming = zoom.isPressed() && client.currentScreen == null;
-        if (wasZooming && !Extras.zooming) {
-            Config.save(); // сила зума могла измениться колесом
+        if (!wasZooming && Extras.zooming) {
+            zoomBefore = Extras.zoomPower;
+        } else if (wasZooming && !Extras.zooming && zoomBefore != Extras.zoomPower) {
+            Config.save(); // сила зума изменилась колесом
         }
 
         // Заменяем стандартный титульный экран своим.
@@ -72,18 +117,36 @@ public class KeyBinds {
             }
         }
 
-        Fog.spawnDust(client);
+        while (player.wasPressed()) {
+            client.setScreen(new MiniPlayerScreen());
+        }
+        while (pause.wasPressed()) {
+            Music.toggle();
+        }
+        FreeLook.tick(client, freeLook);
+
         Fullbright.tick(client);
         Music.tick();
+        Sky.tick();
 
         Tracker.tick(client);
         HudExtras.tick(client);
+        Alerts.tick(client);
         Movement.tick(client);
+        CombatFocus.tick(client);
+        TargetMarker.tick(client);
         JumpWave.tick(client);
-        Lines.tick(client);
+        WorldScan.tick(client);
         Boost.tick(client);
+        EntityBoost.tick(client);
+        SpawnBoost.tick(client);
+        WorldBoost.tick(client);
+        Perf.tick(client);
         Cosmetics.tick(client);
         Trail.tick(client);
+        TimeChanger.tick(client);
+        HitColor.tick(client);
+        DamageNumbers.tick(client);
         Polish.tick(client.getCurrentFps());
         Session.tick(client);
 
@@ -99,21 +162,37 @@ public class KeyBinds {
                 String coords = client.player.getBlockX() + " " + client.player.getBlockY()
                     + " " + client.player.getBlockZ();
                 client.keyboard.setClipboard(coords);
-                message = "Координаты скопированы: " + coords;
+                message = "Coordinates copied: " + coords;
             }
         }
 
+        while (spawn.wasPressed()) {
+            SpawnBoost.enabled = !SpawnBoost.enabled;
+            SpawnBoost.tick(client); // действует сразу, не дожидаясь следующего тика
+            message = Ultra.enabled ? "Оптимизация спавна включена режимом Ultra FPS"
+                : "Оптимизация спавна: " + (SpawnBoost.enabled ? "ВКЛ" : "ВЫКЛ");
+        }
+
+        while (reflect.wasPressed()) {
+            Reflections.mode = (Reflections.mode + 1) % Reflections.NAMES.length;
+            message = Reflections.broken()
+                ? "Отражения: шейдер не загрузился, смотрите logs/latest.log"
+                : "Отражения: " + Reflections.NAMES[Reflections.mode];
+        }
         while (nextSky.wasPressed()) {
-            Sky.changePreset(1);
-            message = "Небо: " + Sky.NAMES[Sky.preset];
+            if (SunsetSky.active()) { // цвет неба под панорамой не виден — листаем панорамы
+                SunsetSky.step(1);
+                message = "Sky: " + Lang.tr(SunsetSky.name());
+            } else {
+                Sky.changePreset(1);
+                message = "Sky: " + Lang.tr(Sky.NAMES[Sky.preset]);
+            }
         }
         while (darker.wasPressed()) {
-            Sky.changeBrightness(-0.1f);
-            message = "Яркость неба: " + Math.round(Sky.brightness * 100) + "%";
+            message = "Sky brightness: " + skyLight(-1) + "%";
         }
         while (lighter.wasPressed()) {
-            Sky.changeBrightness(0.1f);
-            message = "Яркость неба: " + Math.round(Sky.brightness * 100) + "%";
+            message = "Sky brightness: " + skyLight(1) + "%";
         }
         while (stars.wasPressed()) {
             // Дошли до 100% — начинаем снова с нуля.
@@ -122,7 +201,7 @@ public class KeyBinds {
             } else {
                 Sky.changeStars(0.2f);
             }
-            message = "Звёзды: " + Math.round(Sky.stars * 100) + "%";
+            message = "Stars: " + Math.round(Sky.stars * 100) + "%";
         }
 
         if (message != null) {

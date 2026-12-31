@@ -5,6 +5,11 @@ public class Zoom {
     private static float current = 1f;
     private static long lastTime = System.nanoTime();
 
+    /** Множитель чувствительности мыши: чем сильнее приближение, тем медленнее обзор. */
+    public static double sensitivity() {
+        return 1.0 / Math.max(1f, current);
+    }
+
     public static float apply(float fov) {
         long now = System.nanoTime();
         float seconds = Math.min(0.1f, (now - lastTime) / 1_000_000_000f);
@@ -13,7 +18,7 @@ public class Zoom {
         float target = Extras.zooming ? Extras.zoomPower : 1f;
         if (Extras.smoothZoom) {
             // Скорость не зависит от FPS.
-            current += (target - current) * (1f - (float) Math.exp(-14f * seconds));
+            current += (target - current) * (1f - (float) Math.exp(-9f * seconds));
         } else {
             current = target;
         }

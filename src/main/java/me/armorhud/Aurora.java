@@ -48,7 +48,7 @@ public class Aurora {
                     double low = step / (double) STEPS;
                     double high = (step + 1) / (double) STEPS;
                     float alpha = (float) (fade * strength * 0.5 * (1 - low));
-                    Lines.line(new Vec3d(x, base + height * low, z), new Vec3d(x, base + height * high, z),
+                    Lines.line(x, base + height * low, z, x, base + height * high, z,
                         mix(COLORS[curtain][0], COLORS[curtain][1], low), alpha, 10f);
                 }
             }

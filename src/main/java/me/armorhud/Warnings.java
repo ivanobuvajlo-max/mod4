@@ -12,10 +12,16 @@ public class Warnings {
         EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND
     };
 
+    private static final String[] TEXT = new String[SLOTS.length];
+    private static final String[] NAME = new String[SLOTS.length];
+    private static final int[] LEFT = new int[SLOTS.length];
+    private static final ItemStack[] STACK = new ItemStack[SLOTS.length];
+
     public static void draw(DrawContext context, MinecraftClient client) {
         int y = context.getScaledWindowHeight() - 72;
 
-        for (EquipmentSlot slot : SLOTS) {
+        for (int i = 0; i < SLOTS.length; i++) {
+            EquipmentSlot slot = SLOTS[i];
             ItemStack stack = client.player.getEquippedStack(slot);
             if (stack.isEmpty() || !stack.isDamageable()) {
                 continue;
@@ -26,10 +32,16 @@ public class Warnings {
                 continue;
             }
 
-            String text = "Скоро сломается: " + stack.getName().getString() + " (" + left + ")";
-            int x = (context.getScaledWindowWidth() - client.textRenderer.getWidth(text)) / 2;
+            if (TEXT[i] == null || STACK[i] != stack || LEFT[i] != left) {
+                STACK[i] = stack;
+                LEFT[i] = left;
+                NAME[i] = stack.getName().getString();
+                TEXT[i] = "Скоро сломается: " + NAME[i] + " (" + left + ")";
+            }
+            String text = TEXT[i];
+            int x = (context.getScaledWindowWidth() - Txt.width(Fonts.get(), text)) / 2;
             int color = System.currentTimeMillis() / 400 % 2 == 0 ? 0xFFFF4466 : 0xFFFFCC33;
-            context.drawTextWithShadow(client.textRenderer, text, x, y, color);
+            context.drawTextWithShadow(Fonts.of(context), text, x, y, color);
             y -= 11;
         }
     }

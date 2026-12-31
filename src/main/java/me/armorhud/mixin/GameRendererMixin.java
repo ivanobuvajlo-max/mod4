@@ -17,6 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class GameRendererMixin {
     @Inject(method = "tiltViewWhenHurt", at = @At("HEAD"), cancellable = true)
     private void armorhud$noTilt(MatrixStack matrices, float tickProgress, CallbackInfo ci) {
+        me.armorhud.Ambience.tilt(matrices);
+        me.armorhud.HitFx.punch(matrices);
         if (Features.noHurtTilt) ci.cancel();
     }
 
@@ -28,6 +30,10 @@ public class GameRendererMixin {
 
     @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
     private void armorhud$zoom(Camera camera, float tickProgress, boolean changingFov, CallbackInfoReturnable<Float> cir) {
-        if (changingFov) cir.setReturnValue(Zoom.apply(cir.getReturnValue()));
+        if (changingFov) {
+            float fov = Zoom.apply(cir.getReturnValue());
+            me.armorhud.Reflections.fov = fov;
+            cir.setReturnValue(fov);
+        }
     }
 }

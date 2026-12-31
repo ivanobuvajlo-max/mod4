@@ -13,7 +13,31 @@ public class Sounds {
     public static int volume = 60; // %
     public static int pitch = 10;  // высота тона в десятых: 10 = обычная
 
+    private static final int CRIT_LAYER = 29; // «Удар: Крит»
+
+    /** Звук удара по типу: лёгкий разброс тона, слабый — тихий и глухой, крит — с наслоением. */
+    static void playHit(int kind) {
+        if (hit <= 0) {
+            return;
+        }
+        float spread = 0.92f + (float) Math.random() * 0.16f;
+        if (kind == HitSparks.WEAK) {
+            play(hit, 0.35f, 0.82f * spread);
+        } else if (kind == HitSparks.CRIT) {
+            play(hit, 1f, 1.06f * spread);
+            if (hit != CRIT_LAYER) {
+                play(CRIT_LAYER, 0.7f, spread);
+            }
+        } else {
+            play(hit, 0.9f, spread);
+        }
+    }
+
     public static void play(int choice) {
+        play(choice, 1f, 1f);
+    }
+
+    private static void play(int choice, float gain, float tone) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (choice <= 0 || client.player == null) {
             return;
@@ -54,6 +78,6 @@ public class Sounds {
             case 34 -> SoundEvent.of(Identifier.of("armorhud", "kill15"));
             default -> SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME;
         };
-        client.player.playSound(sound, volume / 100f, pitch / 10f);
+        client.player.playSound(sound, volume / 100f * gain, pitch / 10f * tone);
     }
 }

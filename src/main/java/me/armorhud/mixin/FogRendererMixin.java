@@ -21,7 +21,7 @@ public class FogRendererMixin {
             target = "Lnet/minecraft/client/render/fog/FogRenderer;applyFog(Ljava/nio/ByteBuffer;ILorg/joml/Vector4f;FFFFFF)V"))
     private void armorhud$fog(Args args) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (Fog.preset == 0 || client.world == null || client.player == null
+        if (Fog.preset == 0 && !Fog.sync || client.world == null || client.player == null
                 || client.world.getRegistryKey() != World.OVERWORLD) {
             return;
         }

@@ -1,0 +1,40 @@
+{
+ "targets": {
+  "a": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/dual_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "armorhud:liquid_full",
+     "bilinear": true
+    }
+   ],
+   "output": "a"
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/dual_up",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "a",
+     "bilinear": true
+    }
+   ],
+   "output": "armorhud:liquid_out",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.75
+     }
+    ]
+   }
+  }
+ ]
+}

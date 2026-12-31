@@ -62,10 +62,21 @@ public class Boost {
                 return;
             }
             old = snapshot(options);
+            // Буст только что включили: запоминаем ускорители и включаем их.
+            old.setProperty("fx.glint", String.valueOf(RenderBoost.noGlint));
+            old.setProperty("fx.particles", String.valueOf(RenderBoost.noParticles));
+            old.setProperty("fx.fire", String.valueOf(RenderBoost.simpleFire));
+            RenderBoost.noGlint = RenderBoost.noParticles = RenderBoost.simpleFire = true;
         }
         // Каждый уровень считается от настроек игрока, а не от прошлого уровня.
         restore(options, old);
         if (next == 0) {
+            // Возвращаем ускорители в прежнее состояние (в старом файле буста этих ключей нет).
+            if (old.containsKey("fx.glint")) {
+                RenderBoost.noGlint = Boolean.parseBoolean(old.getProperty("fx.glint"));
+                RenderBoost.noParticles = Boolean.parseBoolean(old.getProperty("fx.particles"));
+                RenderBoost.simpleFire = Boolean.parseBoolean(old.getProperty("fx.fire"));
+            }
             try {
                 Files.deleteIfExists(file());
             } catch (IOException e) {
@@ -104,12 +115,13 @@ public class Boost {
         Properties p = new Properties();
         p.setProperty("view", String.valueOf(options.getViewDistance().getValue()));
         p.setProperty("simulation", String.valueOf(options.getSimulationDistance().getValue()));
-        p.setProperty("shadows", String.valueOf(options.getEntityShadows().getValue()));
+        p.setProperty("shadows",
+            String.valueOf(EntityBoost.restoreShadows || options.getEntityShadows().getValue()));
         p.setProperty("clouds", options.getCloudRenderMode().getValue().name());
         p.setProperty("particles", options.getParticles().getValue().name());
         p.setProperty("blend", String.valueOf(options.getBiomeBlendRadius().getValue()));
         p.setProperty("entities", String.valueOf(options.getEntityDistanceScaling().getValue()));
-        p.setProperty("smoothLight", String.valueOf(options.getAo().getValue()));
+        p.setProperty("smoothLight", String.valueOf(Perf.restoreAo || options.getAo().getValue()));
         p.setProperty("vsync", String.valueOf(options.getEnableVsync().getValue()));
         return p;
     }

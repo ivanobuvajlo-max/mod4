@@ -56,12 +56,20 @@ public class Polish {
 
     /** Лёгкий режим: без теней интерфейса и с меньшим числом эффектов. */
     public static boolean lite() {
-        return liteMode == 1 || liteMode == 2 && slow || Boost.level() >= 2;
+        return Ultra.enabled || liteMode == 1 || liteMode == 2 && slow || Boost.level() >= 2;
     }
 
     /** Доля пути к цели за прошедшее время: одинаково плавно при любом FPS. */
     public static float ease(float seconds, float speed) {
         return 1f - (float) Math.exp(-Math.max(0f, Math.min(0.1f, seconds)) * speed);
+    }
+
+    static float stretchX() {
+        return shownX;
+    }
+
+    static float stretchY() {
+        return shownY;
     }
 
     /**
@@ -115,12 +123,20 @@ public class Polish {
         return d;
     }
 
+    /** Компас встаёт под плашку или водяной знак, если они заняли верх по центру. */
+    static int compassTop(MinecraftClient client) {
+        if (Plate.enabled) {
+            return Plate.top(client, Plate.width(client)) + 20;
+        }
+        int left = client.getWindow().getScaledWidth() / 2 - 84;
+        return Watermark.enabled && left < Watermark.width(client) + 8 ? 22 : 4;
+    }
+
     static void drawCompass(DrawContext context, MinecraftClient client) {
         float yaw = client.gameRenderer.getCamera().getYaw();
         int half = 80;
         int center = context.getScaledWindowWidth() / 2;
-        int y = Plate.enabled ? 22 : 4;
-        Ui.shadow(context, center - half - 4, y, half * 2 + 8, 18, 6);
+        int y = compassTop(client);
         Ui.panel(context, center - half - 4, y, half * 2 + 8, 18, 8, Theme.rgb(), 0.2f);
 
         // В игре 0° — юг, 90° — запад, 180° — север, 270° — восток.
@@ -135,8 +151,8 @@ public class Polish {
             if (bearing % 45 == 0) {
                 String name = names[bearing / 45];
                 int rgb = bearing == 180 ? 0xFF5566 : 0xFFFFFF;
-                context.drawTextWithShadow(client.textRenderer, name,
-                    x - client.textRenderer.getWidth(name) / 2, y + 5, alpha << 24 | rgb);
+                Txt.draw(context, Fonts.of(context), name,
+                    x - Txt.width(Fonts.get(), name) / 2, y + 5, alpha << 24 | rgb);
             } else {
                 context.fill(x, y + 7, x + 1, y + 11, alpha << 24 | 0xAAAAAA);
             }
@@ -188,8 +204,8 @@ public class Polish {
             }
         }
         if (label != null) {
-            context.drawTextWithShadow(client.textRenderer, label,
-                center - client.textRenderer.getWidth(label) / 2, y + 22, 0xFF000000 | labelColor);
+            Txt.draw(context, Fonts.of(context), label,
+                center - Txt.width(Fonts.get(), label) / 2, y + 22, 0xFF000000 | labelColor);
         }
     }
 }

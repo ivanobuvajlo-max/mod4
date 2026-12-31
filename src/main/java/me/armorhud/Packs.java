@@ -38,6 +38,9 @@ public class Packs {
         java.util.Map.entry("legion", "Легионер"),
         java.util.Map.entry("cuirass", "Кираса"));
 
+    private static final long[] shownAt = new long[CATS.length];
+    private static final String[] shown = new String[CATS.length];
+
     public static void register() {
         ModContainer mod = FabricLoader.getInstance().getModContainer("armorhud").orElseThrow();
         for (int c = 0; c < KEYS.length; c++) {
@@ -79,12 +82,18 @@ public class Packs {
     }
 
     public static String name(int cat) {
-        int now = current(cat);
-        return now < 0 ? "ВЫКЛ" : NAMES.get(SOURCES[cat][now]);
+        long time = System.currentTimeMillis();
+        if (time - shownAt[cat] > 500) {
+            shownAt[cat] = time;
+            int now = current(cat);
+            shown[cat] = now < 0 ? "ВЫКЛ" : NAMES.get(SOURCES[cat][now]);
+        }
+        return shown[cat];
     }
 
     /** Левая кнопка листает вперёд, правая назад. */
     public static void cycle(int cat, int step) {
+        shownAt[cat] = 0;
         MinecraftClient client = MinecraftClient.getInstance();
         ResourcePackManager manager = client.getResourcePackManager();
         int count = SOURCES[cat].length + 1;

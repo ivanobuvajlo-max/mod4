@@ -33,6 +33,13 @@ public class HotbarArt {
         for (int row = 0; row < h; row++) {
             int edge = Math.min(row, h - 1 - row);
             int inset = Math.max(0, cut - edge);
+            if (inset == 0) {
+                // Прямую середину рисуем одним прямоугольником вместо строки на каждый пиксель.
+                int end = h - Math.max(0, cut);
+                c.fill(x, y + row, x + w, y + end, argb);
+                row = end - 1;
+                continue;
+            }
             c.fill(x + inset, y + row, x + w - inset, y + row + 1, argb);
         }
     }

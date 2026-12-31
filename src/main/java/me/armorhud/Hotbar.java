@@ -1,5 +1,7 @@
 package me.armorhud;
 
+import me.armorhud.render.AnimationEngine;
+
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.MinecraftClient;
@@ -17,8 +19,10 @@ public class Hotbar {
     public static int style = 0;
     public static int color = 0;
 
+    private static final int GLASS = 2; // «Стекло» в HotbarArt.NAMES
     private static float shown;
-    private static long last = System.nanoTime();
+    private static final AnimationEngine.SpringValue pop = new AnimationEngine.SpringValue(1f, 1f, 420f, 18f);
+    private static int lastSlot = -1;
 
     public static void register() {
         HudElementRegistry.replaceElement(VanillaHudElements.HOTBAR, vanilla -> (context, counter) -> {
@@ -52,15 +56,33 @@ public class Hotbar {
         int selected = client.player.getInventory().getSelectedSlot();
 
         // Рамка плавно переезжает к выбранной ячейке.
-        long now = System.nanoTime();
-        float seconds = Math.min(0.1f, (now - last) / 1_000_000_000f);
-        last = now;
-        shown += (selected - shown) * Math.min(1f, seconds * 18f);
+        float dt = AnimationEngine.delta();
+        shown = AnimationEngine.smooth(shown, selected, 20f, dt);
+        if (selected != lastSlot) {
+            lastSlot = selected;
+            pop.value = 1.35f; // новый слот «выпрыгивает» и пружинит обратно
+            pop.velocity = 0f;
+        }
+        pop.update(dt);
 
-        HotbarArt.back(context::fill, style, x, y, rgb, time);
-        HotbarArt.selection(context::fill, style, x - 1 + Math.round(shown * 20), y, rgb, time);
+        if (style == GLASS) {
+            glass(context, x, y, color == 0 ? Theme.rgb() : rgb, time);
+        } else {
+            HotbarArt.back(context::fill, style, x, y, rgb, time);
+            HotbarArt.selection(context::fill, style, x - 1 + Math.round(shown * 20), y, rgb, time);
+        }
         for (int i = 0; i < 9; i++) {
+            boolean grow = i == selected && Math.abs(pop.value - 1f) > 0.002f;
+            if (grow) {
+                context.getMatrices().pushMatrix();
+                context.getMatrices().translate(x + 11 + i * 20, y + 11);
+                context.getMatrices().scale(pop.value, pop.value);
+                context.getMatrices().translate(-(x + 11 + i * 20), -(y + 11));
+            }
             item(context, client, client.player.getInventory().getStack(i), x + 3 + i * 20, y + 3);
+            if (grow) {
+                context.getMatrices().popMatrix();
+            }
         }
 
         // Полоска восстановления удара, если в настройках выбран индикатор у хотбара.
@@ -79,9 +101,29 @@ public class Hotbar {
         }
     }
 
+    /** Liquid Glass: тень, свечение по краю, стеклянная подложка и скользящая рамка слота. */
+    private static void glass(DrawContext context, int x, int y, int accent, double time) {
+        float pulse = 0.85f + 0.15f * (float) Math.sin(time * 2.0);
+        Ui.shadow(context, x - 1, y - 1, 184, 24, 8);
+        Ui.round(context, x - 3, y - 3, 188, 28, 10, (int) (34 * pulse) << 24 | accent & 0xFFFFFF);
+        Ui.round(context, x - 1, y - 1, 184, 24, 8, (int) (170 * pulse) << 24 | accent & 0xFFFFFF);
+        Ui.round(context, x, y, 182, 22, 7, 0xE0141926);
+        Ui.glass(context, x, y, 182, 22, 7, accent, 0.1f);
+        float at = x + 1 + shown * 20;
+        context.getMatrices().pushMatrix();
+        context.getMatrices().translate(at - (int) at, 0f); // доли пикселя: рамка скользит без рывков
+        int left = (int) at;
+        Ui.round(context, left - 2, y - 1, 24, 24, 8, 0x55000000 | accent & 0xFFFFFF);
+        Ui.round(context, left, y + 1, 20, 20, 6, 0xFF000000 | accent & 0xFFFFFF);
+        Ui.round(context, left + 1, y + 2, 18, 18, 5, 0xF0202838);
+        context.fill(left + 5, y + 3, left + 15, y + 4, 0x60FFFFFF);
+        context.getMatrices().popMatrix();
+    }
+
     private static void item(DrawContext context, MinecraftClient client, ItemStack stack, int x, int y) {
         if (!stack.isEmpty()) {
             // Подобранный предмет «подпрыгивает», как в обычном хотбаре.
+            SlotMarks.back(context, stack, x, y);
             float bob = stack.getBobbingAnimationTime() - client.getRenderTickCounter().getTickProgress(false);
             if (bob > 0f) {
                 float squeeze = 1f + bob / 5f;
@@ -94,7 +136,8 @@ public class Hotbar {
             } else {
                 context.drawItem(stack, x, y);
             }
-            context.drawStackOverlay(client.textRenderer, stack, x, y);
+            context.drawStackOverlay(Fonts.of(context), stack, x, y);
+            SlotMarks.front(context, stack, x, y);
         }
     }
 }

@@ -1,4 +1,22 @@
+# Сборка и кеши
 build/
 .gradle/
 javac.*.args
 *.class
+run/
+
+# Генерация и превью
+previews/
+tools/__pycache__/
+*.pyc
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+*.rpo
+
+# IDE
+.idea/
+*.iml
+.vscode/

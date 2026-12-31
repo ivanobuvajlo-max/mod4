@@ -1,0 +1,224 @@
+{
+ "targets": {
+  "h": {
+   "width": 960,
+   "height": 540
+  },
+  "q": {
+   "width": 480,
+   "height": 270
+  },
+  "e": {
+   "width": 240,
+   "height": 135
+  },
+  "s": {
+   "width": 120,
+   "height": 68
+  },
+  "ue": {
+   "width": 240,
+   "height": 135
+  },
+  "uq": {
+   "width": 480,
+   "height": 270
+  },
+  "c": {}
+ },
+ "passes": [
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "armorhud:fx",
+     "bilinear": true
+    }
+   ],
+   "output": "h",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "h",
+     "bilinear": true
+    }
+   ],
+   "output": "q",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "q",
+     "bilinear": true
+    }
+   ],
+   "output": "e",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_down",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "e",
+     "bilinear": true
+    }
+   ],
+   "output": "s",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_up",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "s",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Half",
+     "target": "e",
+     "bilinear": true
+    }
+   ],
+   "output": "ue",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/bloom_kawase_up",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "ue",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Half",
+     "target": "q",
+     "bilinear": true
+    }
+   ],
+   "output": "uq",
+   "uniforms": {
+    "KawaseConfig": [
+     {
+      "name": "Offset",
+      "type": "float",
+      "value": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "armorhud:post/fxbloom_add",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": false
+    },
+    {
+     "sampler_name": "Fx",
+     "target": "armorhud:fx",
+     "bilinear": false
+    },
+    {
+     "sampler_name": "Glow",
+     "target": "uq",
+     "bilinear": true
+    }
+   ],
+   "output": "c",
+   "uniforms": {
+    "AddConfig": [
+     {
+      "name": "Intensity",
+      "type": "float",
+      "value": 0.65
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "armorhud:post/bloom",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "c",
+     "bilinear": false
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
